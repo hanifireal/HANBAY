@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="HANBAY" />
   <meta name="theme-color" content="#09090B" />
-  <title>HANBAY • Koçluk & Sporcu Takip</title>
+  <title>HANBAY • Antrenman & Progressive Overload</title>
   <style>
     :root{
       --bg:#09090B;
@@ -21,6 +21,7 @@
       --amb:#F59E0B;
       --asoft:rgba(245,158,11,.14);
       --cyn:#06B6D4;
+      --csoft:rgba(6,182,212,.14);
       --txt:#F4F4F5;
       --mut:#A1A1AA;
     }
@@ -35,66 +36,334 @@
       line-height:1.45;
       overflow-x:hidden;
     }
-    .hb-release-strip{
+    button,input,select{
+      font-family:inherit;
+      color:var(--txt);
+    }
+    button{
+      cursor:pointer;
+      border:1px solid var(--bd);
+      border-radius:10px;
+      background:var(--c2);
+      font-size:12.5px;
+      font-weight:600;
+      padding:9px 12px;
+      transition:opacity .15s ease,border-color .15s ease,background .15s ease;
+    }
+    button:active{opacity:.82;}
+    input,select{
+      width:100%;
+      background:#0C0C10;
+      border:1px solid var(--bd);
+      border-radius:9px;
+      padding:8px 10px;
+      font-size:13px;
+    }
+    input:focus,select:focus{
+      outline:none;
+      border-color:var(--cyn);
+    }
+    .app{
+      max-width:520px;
+      margin:0 auto;
+      min-height:100dvh;
+      padding:12px 14px 40px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .top-bar{
       position:sticky;
       top:0;
-      z-index:50;
+      z-index:30;
       display:flex;
       align-items:center;
       justify-content:space-between;
       gap:8px;
-      max-width:520px;
-      margin:0 auto;
-      padding:8px 14px;
-      background:rgba(18,18,22,.92);
+      background:rgba(9,9,11,.92);
       backdrop-filter:blur(8px);
+      padding:10px 0;
       border-bottom:1px solid var(--bd);
-      font-size:11.5px;
     }
-    .hb-release-left{
+    .brand-row{
       display:flex;
       align-items:center;
-      gap:7px;
-      font-weight:600;
-      color:var(--txt);
+      gap:8px;
     }
-    .hb-release-pill{
-      padding:2px 7px;
+    .brand-title{
+      font-size:15px;
+      font-weight:800;
+      letter-spacing:.06em;
+    }
+    .pill{
+      font-size:11px;
+      font-weight:700;
+      padding:2px 8px;
       border-radius:999px;
       background:var(--gsoft);
-      border:1px solid rgba(16,185,129,.35);
       color:#6EE7B7;
+      border:1px solid rgba(16,185,129,.35);
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--bd);
+      border-radius:14px;
+      padding:12px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .card-title{
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:.04em;
+      text-transform:uppercase;
+      color:var(--mut);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .row-2{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:8px;
+    }
+    .row-3{
+      display:grid;
+      grid-template-columns:1fr 1fr 1fr;
+      gap:8px;
+    }
+    .field label{
+      display:block;
+      font-size:11px;
+      color:var(--mut);
+      margin-bottom:4px;
+    }
+    .prev-box{
+      background:var(--c2);
+      border:1px dashed var(--bd);
+      border-radius:10px;
+      padding:8px 10px;
+      font-size:12px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+    }
+    .prev-val{
+      font-weight:700;
+      color:#67E8F9;
+    }
+    .btn-primary{
+      background:var(--red);
+      border-color:var(--red);
+      color:#fff;
+    }
+    .btn-green{
+      background:var(--gsoft);
+      border-color:rgba(16,185,129,.4);
+      color:#6EE7B7;
+    }
+    .btn-amber{
+      background:var(--asoft);
+      border-color:rgba(245,158,11,.4);
+      color:#FCD34D;
+    }
+    .timer-display{
+      font-size:26px;
+      font-weight:800;
+      letter-spacing:.04em;
+      color:var(--txt);
+    }
+    .timer-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .preset-group{
+      display:flex;
+      gap:6px;
+    }
+    .preset-btn{
+      padding:6px 10px;
+      font-size:11.5px;
+    }
+    .preset-btn.active{
+      border-color:var(--cyn);
+      background:var(--csoft);
+      color:#67E8F9;
+    }
+    .vol-grid{
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:6px;
+    }
+    .vol-cell{
+      background:var(--c2);
+      border:1px solid var(--bd);
+      border-radius:10px;
+      padding:8px 4px;
+      text-align:center;
+    }
+    .vol-num{
+      font-size:15px;
+      font-weight:800;
+      color:var(--txt);
+    }
+    .vol-lbl{
+      font-size:10.5px;
+      color:var(--mut);
+    }
+    .log-list{
+      display:flex;
+      flex-direction:column;
+      gap:7px;
+      max-height:280px;
+      overflow-y:auto;
+    }
+    .log-item{
+      background:var(--c2);
+      border:1px solid var(--bd);
+      border-radius:10px;
+      padding:9px 10px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+      font-size:12px;
+    }
+    .log-main{
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+    }
+    .log-title{
+      font-weight:700;
+      color:var(--txt);
+    }
+    .log-sub{
+      font-size:11px;
+      color:var(--mut);
+    }
+    .tag{
       font-size:10.5px;
       font-weight:700;
+      padding:2px 7px;
+      border-radius:999px;
+      border:1px solid var(--bd);
+      background:rgba(255,255,255,.04);
+      white-space:nowrap;
     }
-    .hb-release-date{
-      color:var(--mut);
+    .tag-top{color:#FCA5A5;border-color:rgba(239,68,68,.35);background:var(--rsoft);}
+    .tag-drop{color:#FCD34D;border-color:rgba(245,158,11,.35);background:var(--asoft);}
+    .tag-warm{color:#67E8F9;border-color:rgba(6,182,212,.35);background:var(--csoft);}
+    .tag-back{color:#6EE7B7;border-color:rgba(16,185,129,.35);background:var(--gsoft);}
+    .btn-del{
+      padding:5px 8px;
       font-size:11px;
+      color:#FCA5A5;
+      border-color:rgba(239,68,68,.3);
+      background:transparent;
+    }
+    .empty{
+      color:var(--mut);
+      font-size:12px;
+      text-align:center;
+      padding:12px 6px;
     }
   </style>
 </head>
 <body>
-  <div class="hb-release-strip" id="hbReleaseStrip">
-    <span class="hb-release-left">
-      <span>HANBAY</span>
-      <span class="hb-release-pill" id="hbReleaseVersion">v1.1</span>
-    </span>
-    <span class="hb-release-date" id="hbReleaseDate">Güncelleme: 2026-11-30</span>
-  </div>
+  <div class="app">
+    <header class="top-bar">
+      <div class="brand-row">
+        <span class="brand-title">HANBAY</span>
+        <span class="pill">OVERLOAD v1.2</span>
+      </div>
+      <div style="width:140px;">
+        <select id="athleteSelect" aria-label="Sporcu Seç">
+          <option value="Sami">Sami</option>
+          <option value="Burak">Burak</option>
+          <option value="Barış">Barış</option>
+        </select>
+      </div>
+    </header>
 
-  <div id="app"></div>
+    <section class="card">
+      <div class="card-title">
+        <span>Haftalık Kas Hacmi (Çalışma Setleri)</span>
+        <span id="totalSetsBadge" style="color:#6EE7B7;">0 Set</span>
+      </div>
+      <div class="vol-grid" id="volumeGrid"></div>
+    </section>
 
-  <script>
-    (function () {
-      const RELEASE_INFO = {
-        version: "v1.1",
-        updatedAt: "2026-11-30"
-      };
-      const verEl = document.getElementById("hbReleaseVersion");
-      const dateEl = document.getElementById("hbReleaseDate");
-      if (verEl) verEl.textContent = RELEASE_INFO.version;
-      if (dateEl) dateEl.textContent = "Güncelleme: " + RELEASE_INFO.updatedAt;
-    })();
-  </script>
-</body>
-</html>
+    <section class="card">
+      <div class="card-title">
+        <span>Set Girişi & Progressive Overload</span>
+        <span id="activeAthleteTag" style="color:#67E8F9;">Sami</span>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="muscleSelect">Kas Grubu</label>
+          <select id="muscleSelect">
+            <option value="Göğüs">Göğüs</option>
+            <option value="Sırt">Sırt</option>
+            <option value="Omuz">Omuz</option>
+            <option value="Bacak">Bacak</option>
+            <option value="Kol/Karın">Kol/Karın</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="exerciseInput">Egzersiz</label>
+          <input id="exerciseInput" type="text" placeholder="Örn: Incline Press" />
+        </div>
+      </div>
+
+      <div class="prev-box">
+        <span>Son Kayıt:</span>
+        <span class="prev-val" id="prevRecordText">Henüz kayıt yok</span>
+      </div>
+
+      <div class="row-3">
+        <div class="field">
+          <label for="weightInput">Ağırlık (kg)</label>
+          <input id="weightInput" type="number" step="0.5" min="0" placeholder="80" />
+        </div>
+        <div class="field">
+          <label for="repsInput">Tekrar</label>
+          <input id="repsInput" type="number" min="1" placeholder="10" />
+        </div>
+        <div class="field">
+          <label for="rirInput">RIR</label>
+          <input id="rirInput" type="number" step="0.5" min="0" max="10" placeholder="1.5" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="setTypeSelect">Set Tipi</label>
+        <select id="setTypeSelect">
+          <option value="Top Set">Top Set</option>
+          <option value="Back-off">Back-off</option>
+          <option value="Drop Set">Drop Set</option>
+          <option value="Isınma">Isınma</option>
+        </select>
+      </div>
+
+      <div class="row-2">
+        <button type="button" class="btn-primary" id="saveSetBtn">Seti Kaydet</button>
+        <button type="button" class="btn-green" id="saveAndTimerBtn">Kaydet & Dinlen (90s)</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">
+        <span>Dinlenme Sayacı</span>
+        <span id="timerStateText" style="color:var(--mut);">Hazır</span>
+      </div>
+      <div class="timer-row">
+        <div class="timer-display" id="timerDisplay">01:30</div>
+        <div class="preset-group">
+          <button type="button"
