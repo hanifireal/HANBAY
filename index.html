@@ -35,254 +35,65 @@
       line-height:1.45;
       overflow-x:hidden;
     }
-    button,input,select,textarea{
-      font-family:inherit;
-      color:inherit;
-    }
-    button{
-      cursor:pointer;
-      border:none;
-      border-radius:10px;
-      background:var(--c2);
-      color:var(--txt);
-      font-size:12.5px;
-      font-weight:600;
-      padding:9px 12px;
-      transition:opacity .15s ease,border-color .15s ease,background .15s ease;
-      border:1px solid var(--bd);
-    }
-    button:active{opacity:.82;}
-    .app{
-      max-width:520px;
-      margin:0 auto;
-      min-height:100dvh;
-      padding:14px 14px 36px;
-    }
-    .hb-sys-bar{
+    .hb-release-strip{
+      position:sticky;
+      top:0;
+      z-index:50;
       display:flex;
-      flex-wrap:wrap;
       align-items:center;
       justify-content:space-between;
       gap:8px;
-      background:var(--card);
-      border:1px solid var(--bd);
-      border-radius:14px;
-      padding:10px 12px;
-      margin-bottom:14px;
+      max-width:520px;
+      margin:0 auto;
+      padding:8px 14px;
+      background:rgba(18,18,22,.92);
+      backdrop-filter:blur(8px);
+      border-bottom:1px solid var(--bd);
+      font-size:11.5px;
     }
-    .hb-ver-group{
-      display:flex;
-      flex-direction:column;
-      gap:2px;
-    }
-    .hb-ver-top{
+    .hb-release-left{
       display:flex;
       align-items:center;
-      gap:8px;
-    }
-    .hb-brand{
-      font-size:13px;
-      font-weight:700;
-      letter-spacing:.06em;
+      gap:7px;
+      font-weight:600;
       color:var(--txt);
     }
-    .hb-ver-badge{
-      font-size:11px;
-      font-weight:700;
-      color:var(--grn);
-      background:var(--gsoft);
-      border:1px solid rgba(16,185,129,.35);
+    .hb-release-pill{
       padding:2px 7px;
       border-radius:999px;
-    }
-    .hb-ver-meta{
-      font-size:11px;
-      color:var(--mut);
-    }
-    .hb-actions{
-      display:flex;
-      align-items:center;
-      gap:6px;
-    }
-    .hb-btn-export{
       background:var(--gsoft);
-      border-color:rgba(16,185,129,.35);
+      border:1px solid rgba(16,185,129,.35);
       color:#6EE7B7;
+      font-size:10.5px;
+      font-weight:700;
     }
-    .hb-btn-import{
-      background:var(--asoft);
-      border-color:rgba(245,158,11,.35);
-      color:#FCD34D;
-    }
-    .hb-status{
-      width:100%;
-      font-size:11.5px;
+    .hb-release-date{
       color:var(--mut);
-      padding-top:6px;
-      border-top:1px solid rgba(255,255,255,.06);
-      display:none;
+      font-size:11px;
     }
-    .hb-status.show{display:block;}
-    .hb-status.ok{color:#6EE7B7;}
-    .hb-status.err{color:#FCA5A5;}
   </style>
 </head>
 <body>
-  <div class="app" id="hanbayApp">
-    <section class="hb-sys-bar" aria-label="HANBAY Sistem ve Yedekleme">
-      <div class="hb-ver-group">
-        <div class="hb-ver-top">
-          <span class="hb-brand">HANBAY</span>
-          <span class="hb-ver-badge" id="hbVersionTag">v1.1</span>
-        </div>
-        <div class="hb-ver-meta" id="hbUpdatedMeta">Son güncelleme: 2026-11-30</div>
-      </div>
-
-      <div class="hb-actions">
-        <button type="button" class="hb-btn-export" id="hbExportBtn">JSON Yedek Al</button>
-        <button type="button" class="hb-btn-import" id="hbImportBtn">JSON Yükle</button>
-        <input type="file" id="hbImportFile" accept=".json,application/json" hidden />
-      </div>
-
-      <div class="hb-status" id="hbBackupStatus"></div>
-    </section>
-
-    <main id="hanbayMain"></main>
+  <div class="hb-release-strip" id="hbReleaseStrip">
+    <span class="hb-release-left">
+      <span>HANBAY</span>
+      <span class="hb-release-pill" id="hbReleaseVersion">v1.1</span>
+    </span>
+    <span class="hb-release-date" id="hbReleaseDate">Güncelleme: 2026-11-30</span>
   </div>
+
+  <div id="app"></div>
 
   <script>
     (function () {
-      const APP_META = {
-        appName: "HANBAY",
+      const RELEASE_INFO = {
         version: "v1.1",
         updatedAt: "2026-11-30"
       };
-
-      const versionTagEl = document.getElementById("hbVersionTag");
-      const updatedMetaEl = document.getElementById("hbUpdatedMeta");
-      const exportBtn = document.getElementById("hbExportBtn");
-      const importBtn = document.getElementById("hbImportBtn");
-      const importFileInput = document.getElementById("hbImportFile");
-      const statusEl = document.getElementById("hbBackupStatus");
-
-      if (versionTagEl) versionTagEl.textContent = APP_META.version;
-      if (updatedMetaEl) updatedMetaEl.textContent = "Son güncelleme: " + APP_META.updatedAt;
-
-      function setBackupStatus(message, type) {
-        if (!statusEl) return;
-        statusEl.textContent = message;
-        statusEl.className = "hb-status show" + (type ? " " + type : "");
-      }
-
-      function collectLocalStorageSnapshot() {
-        const entries = {};
-        for (let i = 0; i < localStorage.length; i++) {
-          const key = localStorage.key(i);
-          if (key !== null) {
-            entries[key] = localStorage.getItem(key);
-          }
-        }
-        return {
-          app: APP_META.appName,
-          version: APP_META.version,
-          exportedAt: new Date().toISOString(),
-          storage: entries
-        };
-      }
-
-      function handleExportJson() {
-        try {
-          const snapshot = collectLocalStorageSnapshot();
-          const keyCount = Object.keys(snapshot.storage).length;
-          const jsonStr = JSON.stringify(snapshot, null, 2);
-          const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
-          const url = URL.createObjectURL(blob);
-          const datePart = new Date().toISOString().slice(0, 10);
-
-          const link = document.createElement("a");
-          link.href = url;
-          link.download = "hanbay-yedek-" + datePart + ".json";
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-
-          setTimeout(function () {
-            URL.revokeObjectURL(url);
-          }, 1500);
-
-          setBackupStatus("Yedek indirildi (" + keyCount + " kayıt).", "ok");
-        } catch (err) {
-          setBackupStatus("Yedek oluşturulurken hata oluştu.", "err");
-        }
-      }
-
-      function restoreFromParsedJson(parsed) {
-        if (!parsed || typeof parsed !== "object") {
-          throw new Error("Geçersiz JSON yapısı");
-        }
-
-        const dataMap =
-          parsed.storage && typeof parsed.storage === "object"
-            ? parsed.storage
-            : parsed;
-
-        const keys = Object.keys(dataMap).filter(function (k) {
-          return typeof dataMap[k] === "string" || typeof dataMap[k] === "number" || typeof dataMap[k] === "boolean" || (dataMap[k] && typeof dataMap[k] === "object");
-        });
-
-        if (keys.length === 0) {
-          throw new Error("Geri yüklenecek veri bulunamadı");
-        }
-
-        const confirmed = window.confirm(
-          "Mevcut tarayıcı verilerinin üzerine " + keys.length + " kayıt geri yüklensin mi?"
-        );
-        if (!confirmed) {
-          setBackupStatus("Geri yükleme iptal edildi.", "");
-          return;
-        }
-
-        keys.forEach(function (key) {
-          const val = dataMap[key];
-          const serialized = typeof val === "string" ? val : JSON.stringify(val);
-          localStorage.setItem(key, serialized);
-        });
-
-        setBackupStatus("Yedek yüklendi (" + keys.length + " kayıt). Sayfa yenileniyor...", "ok");
-        setTimeout(function () {
-          window.location.reload();
-        }, 700);
-      }
-
-      function handleImportFileChange(event) {
-        const file = event.target.files && event.target.files[0];
-        if (!file) return;
-
-        const reader = new FileReader();
-        reader.onload = function (e) {
-          try {
-            const parsed = JSON.parse(String(e.target.result || ""));
-            restoreFromParsedJson(parsed);
-          } catch (err) {
-            setBackupStatus("Dosya okunamadı: Geçerli bir HANBAY JSON yedeği seçin.", "err");
-          } finally {
-            importFileInput.value = "";
-          }
-        };
-        reader.onerror = function () {
-          setBackupStatus("Dosya okuma hatası oluştu.", "err");
-          importFileInput.value = "";
-        };
-        reader.readAsText(file, "utf-8");
-      }
-
-      if (exportBtn) exportBtn.addEventListener("click", handleExportJson);
-      if (importBtn && importFileInput) {
-        importBtn.addEventListener("click", function () {
-          importFileInput.click();
-        });
-        importFileInput.addEventListener("change", handleImportFileChange);
-      }
+      const verEl = document.getElementById("hbReleaseVersion");
+      const dateEl = document.getElementById("hbReleaseDate");
+      if (verEl) verEl.textContent = RELEASE_INFO.version;
+      if (dateEl) dateEl.textContent = "Güncelleme: " + RELEASE_INFO.updatedAt;
     })();
   </script>
 </body>
