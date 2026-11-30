@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="HANBAY" />
+<meta name="theme-color" content="#09090B" />
+<title>HANBAY COACHING • Online Koçluk & Sporcu PWA</title>
+<style>
+:root{
+  --bg:#09090B;--card:#121216;--c2:#18181D;--bd:#27272A;
+  --red:#EF4444;--rsoft:rgba(239,68,68,.15);--rglow:rgba(239,68,68,.42);
+  --grn:#10B981;--gsoft:rgba(16,185,129,.14);
+  --amb:#F59E0B;--asoft:rgba(245,158,11,.14);
+  --cyn:#06B6D4;--txt:#F4F4F5;--mut:#A1A1AA;--sub:#71717A;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{
+  margin:0;padding:0;background:var(--bg);color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;
+  font-size:14px;line-height:1.42;overflow-x:hidden;
+}
+button,input,select,textarea{font-family:inherit;color:var(--txt)}
+button{cursor:pointer;border:none;background:none}
+input,select,textarea{
+  background:#0C0C10;border:1px solid var(--bd);border-radius:10px;
+  padding:8px 10px;font-size:12.5px;width:100%;outline:none;transition:border-color .15s;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--red)}
+.app{max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:calc(96px + env(safe-area-inset-bottom, 0px))}
+.top{
+  position:sticky;top:0;z-index:40;background:rgba(9,9,11,.94);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--bd);padding:10px 14px;
+  padding-top:calc(10px + env(safe-area-inset-top, 0px));
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.brand{display:flex;align-items:center;gap:9px}
+.logo{
+  width:34px;height:34px;border-radius:10px;background:#0E0E12;
+  border:1.5px solid var(--red);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 14px rgba(239,68,68,.28);flex-shrink:0;
+}
+.msw{display:flex;background:var(--card);border:1px solid var(--bd);border-radius:11px;padding:3px;gap:3px}
+.mbtn{padding:6px 10px;border-radius:8px;font-size:11.5px;font-weight:700;color:var(--mut);transition:all .15s}
+.mbtn.act{background:var(--red);color:#fff;box-shadow:0 2px 10px rgba(239,68,68,.38)}
+.cnt{padding:12px 14px;display:flex;flex-direction:column;gap:11px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:13px;position:relative}
+.card.pr{border-color:rgba(245,158,11,.78);box-shadow:0 0 20px rgba(245,158,11,.16)}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.ct{font-size:13.5px;font-weight:800;display:flex;align-items:center;gap:6px}
+.bdg{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap}
+.br{background:var(--rsoft);color:#FCA5A5;border:1px solid rgba(239,68,68,.35)}
+.bg{background:var(--gsoft);color:#6EE7B7;border:1px solid rgba(16,185,129,.35)}
+.ba{background:var(--asoft);color:#FCD34D;border:1px solid rgba(245,158,11,.4)}
+.bm{background:#1E1E24;color:var(--mut);border:1px solid var(--bd)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.bred{background:var(--red);color:#fff}
+.bgrn{background:var(--grn);color:#052E16}
+.bdrk{background:var(--c2);color:var(--txt);border:1px solid var(--bd)}
+.bsm{padding:6px 10px;font-size:11.5px;border-radius:9px}
+.bxs{padding:4px 8px;font-size:11px;border-radius:7px}
+.wf{width:100%}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.st{background:var(--c2);border:1px solid var(--bd);border-radius:11px;padding:8px 6px;text-align:center}
+.sv{font-size:15px;font-weight:800}
+.sl{font-size:10px;color:var(--mut);margin-top:2px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dp{padding:7px 2px;border-radius:9px;text-align:center;font-size:11px;font-weight:800;background:var(--c2);border:1px solid var(--bd);color:var(--mut)}
+.dp.act{background:var(--red);border-color:var(--red);color:#fff}
+.dp.off{opacity:.62}
+
+/* Expandable Pill Bottom Navigation Dock */
+.pill-dock-wrap{
+  position:fixed;bottom:calc(10px + env(safe-area-inset-bottom, 0px));
+  left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:496px;z-index:48;
+  display:flex;justify-content:center;pointer-events:none;
+}
+.pill-dock{
+  pointer-events:auto;width:100%;
+  background:rgba(16,16,20,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1px solid #2C2C32;border-radius:999px;padding:6px;
+  display:flex;align-items:center;justify-content:space-between;gap:4px;
+  box-shadow:0 12px 32px rgba(0,0,0,.78), 0 0 0 1px rgba(255,255,255,.03) inset;
+}
+.pnav-btn{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  height:42px;min-width:44px;padding:0 11px;border-radius:999px;
+  color:var(--mut);font-size:12px;font-weight:800;letter-spacing:.01em;
+  transition:all .26s cubic-bezier(.22,1,.36,1);overflow:visible;
+}
+.pnav-btn svg{width:19px;height:19px;flex-shrink:0;transition:transform .22s ease, stroke .22s ease}
+.pnav-btn:active{transform:scale(.93)}
+.pnav-btn.act{
+  flex:1 1 auto;background:var(--red);color:#FFFFFF;padding:0 15px;
+  box-shadow:0 4px 16px var(--rglow);
+}
+.pnav-btn.act svg{stroke:#FFFFFF;transform:scale(1.04)}
+.pnav-lbl{
+  max-width:0;opacity:0;overflow:hidden;white-space:nowrap;
+  transition:max-width .28s cubic-bezier(.22,1,.36,1), opacity .2s ease;
+}
+.pnav-btn.act .pnav-lbl{max-width:96px;opacity:1}
+.pnav-dot{
+  position:absolute;top:6px;right:8px;width:7px;height:7px;border-radius:50%;
+  background:var(--red);box-shadow:0 0 8px var(--red), 0 0 0 2px #121216;
+  animation:hbPulse 1.8s infinite;
+}
+.pnav-btn.act .pnav-dot{background:#FFFFFF;box-shadow:0 0 8px #fff;top:7px;right:10px}
+@keyframes hbPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.3);opacity:.72}}
+
+.ptr{width:100%;height:7px;background:#1F1F26;border-radius:999px;overflow:hidden}
+.pfl{height:100%;background:var(--red);border-radius:999px;transition:width .25s}
+.pfl.g{background:var(--grn)}.pfl.a{background:var(--amb)}
+.srow{display:grid;grid-template-columns:34px 1fr 1fr 56px 34px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid #1E1E24}
+.srow:last-child{border-bottom:none}
+.stb{height:32px;border-radius:8px;font-weight:800;font-size:12px;background:#1D1D24;border:1px solid var(--bd)}
+.st-W{color:#FCD34D;border-color:rgba(245,158,11,.45)}.st-N{color:#F4F4F5}.st-T{color:#FCA5A5;border-color:rgba(239,68,68,.5)}.st-B{color:#93C5FD;border-color:rgba(59,130,246,.5)}.st-D{color:#C4B5FD;border-color:rgba(139,92,246,.5)}
+.chk{width:32px;height:32px;border-radius:9px;border:1.5px solid var(--bd);display:flex;align-items:center;justify-content:center;font-weight:900;background:#141419;color:transparent}
+.chk.dn{background:var(--grn);border-color:var(--grn);color:#052E16}
+.scr{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.scr::-webkit-scrollbar{display:none}
+.chip{padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700;background:var(--c2);border:1px solid var(--bd);color:var(--mut);white-space:nowrap}
+.chip.act{background:var(--rsoft);border-color:var(--red);color:#FCA5A5}
+.mbk{position:fixed;inset:0;background:rgba(0,0,0,.84);z-index:60;display:flex;align-items:flex-end;justify-content:center;padding:10px;padding-bottom:calc(12px + env(safe-area-inset-bottom, 0px))}
+.mbox{background:var(--card);border:1px solid var(--bd);border-radius:18px;width:100%;max-width:500px;max-height:90vh;overflow-y:auto;padding:14px}
+.lbl{font-size:10.5px;font-weight:700;color:var(--mut);margin-bottom:3px;display:block}
+.toast{position:fixed;top:calc(62px + env(safe-area-inset-top, 0px));left:50%;transform:translateX(-50%);z-index:80;background:#18181F;border:1px solid var(--red);color:#fff;padding:8px 14px;border-radius:12px;font-size:12px;font-weight:700;box-shadow:0 10px 25px rgba(0,0,0,.65);max-width:92%;text-align:center}
+.bag{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bas{aspect-ratio:3/4;background:#0E0E12;border:1.5px dashed var(--bd);border-radius:12px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.bas img{width:100%;height:100%;object-fit:cover}
+.bat{position:absolute;top:8px;left:8px;z-index:2;background:rgba(9,9,11,.85);border:1px solid var(--red);padding:3px 8px;border-radius:7px;font-size:10px;font-weight:800}
+.grd{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,rgba(239,68,68,.26) 1px,transparent 1px),linear-gradient(to bottom,rgba(239,68,68,.26) 1px,transparent 1px);background-size:33.33% 25%}
+.hud-box{position:relative;width:100%;aspect-ratio:4/3;background:#07070A;border:1.5px solid rgba(239,68,68,.55);border-radius:14px;overflow:hidden;touch-action:none;user-select:none}
+.hud-box video,.hud-box canvas{width:100%;height:100%;object-fit:cover;display:block}
+.hud-svg{position:absolute;inset:0;width:100%;height:100%;z-index:5;touch-action:none}
+.qr-wrap{display:flex;flex-direction:column;align-items:center;background:#0C0C10;border:1.5px solid rgba(239,68,68,.45);border-radius:14px;padding:12px}
+.qr-frame{background:#fff;padding:10px;border-radius:12px;box-shadow:0 0 24px rgba(239,68,68,.22);display:inline-flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function(){
+  const KEY='hanbay_db_v38';
+  const DAYS=['PZT','SAL','ÇAR','PER','CUM','CMT','PAZ'];
+  const MUSCLES=['Göğüs','Sırt','Omuz','Biceps','Triceps','Bacak','Kalf & Core'];
+  const JTAGS=['Genel','Omuz Dostu','Bel Dostu','Diz Dostu'];
+  const DFULL={PZT:'Pazartesi',SAL:'Salı',ÇAR:'Çarşamba',PER:'Perşembe',CUM:'Cuma',CMT:'Cumartesi',PAZ:'Pazar'};
+  const HPRE={
+    knee:{lbl:'Kalça – Diz – Bilek',nms:['Kalça','Diz','Bilek'],pts:[{x:32,y:36},{x:64,y:54},{x:38,y:82}]},
+    elbow:{lbl:'Omuz – Dirsek – Bilek',nms:['Omuz','Dirsek','Bilek'],pts:[{x:34,y:28},{x:48,y:58},{x:74,y:42}]}
+  };
+
+  // Crisp 1.8px Monochrome Line SVG Icons for Expandable Pill Dock
+  const NAV_ICONS={
+    prog:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>`,
+    nutr:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0Z"/><path d="M12 11c0-3 2-5 5-5 0 3-2 5-5 5Z"/><path d="M9 19h6"/></svg>`,
+    check:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="m8 12 3 3 5-6"/></svg>`,
+    sync:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 14h2v6h-6v-2"/></svg>`,
+    fin:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M16 12h2"/><path d="M3 10h18"/></svg>`,
+    dash:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>`,
+    prof:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>`
+  };
+
+  const Store={
+    m:{},
+    get(k){try{const v=localStorage.getItem(k);return v!==null?v:(this.m[k]||null);}catch(e){return this.m[k]||null;}},
+    set(k,v){this.m[k]=v;try{localStorage.setItem(k,v);}catch(e){}}
+  };
+
+  function mkSplit(t){
+    const b={
+      PZT:{isOff:false,title:'Push A (Göğüs • Omuz • Triceps)',ex:[
+        {id:'e1',name:'Incline Dumbbell Press',muscle:'Göğüs',jointTag:'Omuz Dostu',alt:'Incline Chest Press Machine',cue:'30° eğim, dirsekler 45° içeride, 2 sn kontrollü negatif.',sets:[{type:'W',kg:20,reps:'12',rir:4,rest:90,done:false},{type:'N',kg:32,reps:'8-10',rir:2,rest:150,done:false},{type:'N',kg:32,reps:'8-10',rir:1,rest:150,done:false},{type:'T',kg:30,reps:'10-12',rir:0,rest:150,done:false}]},
+        {id:'e2',name:'Flat Machine Chest Press',muscle:'Göğüs',jointTag:'Omuz Dostu',alt:'Pec Deck Fly Machine',cue:'Kürek kemikleri sabit, tam kasılma.',sets:[{type:'N',kg:75,reps:'8-10',rir:2,rest:120,done:false},{type:'N',kg:75,reps:'8-10',rir:1,rest:120,done:false},{type:'B',kg:65,reps:'10-12',rir:1,rest:120,done:false}]},
+        {id:'e3',name:'Dumbbell Lateral Raise',muscle:'Omuz',jointTag:'Omuz Dostu',alt:'Cable Lateral Raise',cue:'Dirsek önderliğinde yana aç, trapezleri kilitleme.',sets:[{type:'N',kg:12,reps:'12-15',rir:2,rest:75,done:false},{type:'N',kg:12,reps:'12-15',rir:1,rest:75,done:false},{type:'D',kg:12,reps:'12-15',rir:0,rest:75,done:false}]},
+        {id:'e4',name:'Overhead Cable Triceps Extension',muscle:'Triceps',jointTag:'Genel',alt:'Cable Rope Pushdown',cue:'Uzun baş tam esneme, dirsekler sabit.',sets:[{type:'N',kg:25,reps:'10-12',rir:2,rest:90,done:false},{type:'N',kg:25,reps:'10-12',rir:1,rest:90,done:false},{type:'T',kg:22.5,reps:'12-15',rir:0,rest:90,done:false}]}
+      ]},
+      SAL:{isOff:false,title:'Pull A (Sırt • Arka Omuz • Biceps)',ex:[
+        {id:'e5',name:'Lat Pulldown (Geniş Tutuş)',muscle:'Sırt',jointTag:'Bel Dostu',alt:'Neutral Grip Pulldown',cue:'Göğsü bara kaldır, dirsekleri kalçaya çek.',sets:[{type:'W',kg:45,reps:'12',rir:4,rest:90,done:false},{type:'N',kg:70,reps:'8-10',rir:2,rest:150,done:false},{type:'N',kg:70,reps:'8-10',rir:1,rest:150,done:false},{type:'T',kg:65,reps:'10-12',rir:0,rest:150,done:false}]},
+        {id:'e6',name:'Chest-Supported T-Bar Row',muscle:'Sırt',jointTag:'Bel Dostu',alt:'Seated Cable Row',cue:'Bel desteği sabit, kürek kemiklerini sık.',sets:[{type:'N',kg:50,reps:'8-10',rir:2,rest:120,done:false},{type:'N',kg:50,reps:'8-10',rir:1,rest:120,done:false},{type:'N',kg:45,reps:'10-12',rir:1,rest:120,done:false}]},
+        {id:'e7',name:'Incline Dumbbell Curl',muscle:'Biceps',jointTag:'Genel',alt:'EZ-Bar Preacher Curl',cue:'Dirsek geride sabit, tepe kasılma.',sets:[{type:'N',kg:14,reps:'10-12',rir:2,rest:90,done:false},{type:'N',kg:14,reps:'10-12',rir:1,rest:90,done:false},{type:'D',kg:14,reps:'10-12',rir:0,rest:90,done:false}]}
+      ]},
+      ÇAR:{isOff:false,title:'Legs (Quad • Hamstring • Kalf)',ex:[
+        {id:'e9',name:'45° Leg Press',muscle:'Bacak',jointTag:'Diz Dostu',alt:'Horizontal Leg Press',cue:'Bel kalkmadan tam derinlik, dizler parmak yönünde.',sets:[{type:'W',kg:100,reps:'12',rir:4,rest:120,done:false},{type:'N',kg:180,reps:'8-10',rir:2,rest:180,done:false},{type:'N',kg:180,reps:'8-10',rir:1,rest:180,done:false},{type:'B',kg:160,reps:'10-12',rir:1,rest:150,done:false}]},
+        {id:'e10',name:'Seated Leg Curl',muscle:'Bacak',jointTag:'Diz Dostu',alt:'Lying Leg Curl',cue:'Kalça koltuğa kilitli, hamstring tam kasılma.',sets:[{type:'N',kg:55,reps:'10-12',rir:2,rest:90,done:false},{type:'N',kg:55,reps:'10-12',rir:1,rest:90,done:false},{type:'T',kg:50,reps:'12-15',rir:0,rest:90,done:false}]},
+        {id:'e11',name:'Leg Extension',muscle:'Bacak',jointTag:'Genel',alt:'Single-Leg Extension',cue:'Tepe noktada 1 sn sık, yavaş bırak.',sets:[{type:'N',kg:60,reps:'12-15',rir:1,rest:90,done:false},{type:'D',kg:60,reps:'12-15',rir:0,rest:90,done:false}]},
+        {id:'e12',name:'Standing Calf Raise',muscle:'Kalf & Core',jointTag:'Genel',alt:'Leg Press Calf Raise',cue:'En altta 2 sn gerilme, tam yüksel.',sets:[{type:'N',kg:70,reps:'12-15',rir:1,rest:75,done:false},{type:'N',kg:70,reps:'12-15',rir:1,rest:75,done:false}]}
+      ]},
+      PER:{isOff:true,title:'Aktif Dinlenme & LISS Kardiyo',ex:[]},
+      CUM:{isOff:false,title:'Upper (Üst Vücut Güç & Hipertrofi)',ex:[
+        {id:'e13',name:'Flat Machine Chest Press',muscle:'Göğüs',jointTag:'Omuz Dostu',alt:'Incline Dumbbell Press',cue:'Kontrollü negatif, patlayıcı itiş.',sets:[{type:'N',kg:80,reps:'6-8',rir:2,rest:150,done:false},{type:'N',kg:80,reps:'6-8',rir:1,rest:150,done:false}]},
+        {id:'e14',name:'Single-Arm Dumbbell Row',muscle:'Sırt',jointTag:'Bel Dostu',alt:'Seated Cable Row',cue:'Kalçaya doğru çekiş, alt lat odağı.',sets:[{type:'N',kg:30,reps:'8-10',rir:2,rest:90,done:false},{type:'N',kg:30,reps:'8-10',rir:1,rest:90,done:false}]},
+        {id:'e15',name:'Seated Dumbbell Shoulder Press',muscle:'Omuz',jointTag:'Genel',alt:'Machine Shoulder Press',cue:'Dirsekler hafif önde, tam kontrol.',sets:[{type:'N',kg:22,reps:'8-10',rir:2,rest:120,done:false},{type:'N',kg:22,reps:'8-10',rir:1,rest:120,done:false}]}
+      ]},
+      CMT:{isOff:false,title:'Lower (Posterior Chain & Hacim)',ex:[
+        {id:'e17',name:'Romanian Deadlift (RDL)',muscle:'Bacak',jointTag:'Genel',alt:'Seated Leg Curl',cue:'Kalça menteşesi, hamstring maksimum gerilim.',sets:[{type:'W',kg:60,reps:'10',rir:4,rest:120,done:false},{type:'N',kg:100,reps:'8-10',rir:2,rest:180,done:false},{type:'N',kg:100,reps:'8-10',rir:1,rest:180,done:false}]},
+        {id:'e19',name:'Cable Crunch',muscle:'Kalf & Core',jointTag:'Bel Dostu',alt:'Hanging Leg Raise',cue:'Omurgayı bükerek rectus abdominisi sık.',sets:[{type:'N',kg:35,reps:'12-15',rir:1,rest:75,done:false},{type:'N',kg:35,reps:'12-15',rir:1,rest:75,done:false}]}
+      ]},
+      PAZ:{isOff:true,title:'Tam Dinlenme & Pazar Check-in',ex:[]}
+    };
+    if(t==='UL4'){
+      const l1=JSON.parse(JSON.stringify(b.ÇAR.ex)),l2=JSON.parse(JSON.stringify(b.CMT.ex));
+      b.ÇAR={isOff:true,title:'Aktif Dinlenme & Mobilite',ex:[]};
+      b.PER={isOff:false,title:'Lower A (Quad & Hamstring)',ex:l1};
+      b.CMT={isOff:false,title:'Lower B (Posterior & Core)',ex:l2};
+    }else if(t==='FB3'){
+      b.SAL={isOff:true,title:'Off-Day & Adım Hedefi',ex:[]};
+      b.PER={isOff:true,title:'Off-Day & Mobilite',ex:[]};
+      b.CMT={isOff:true,title:'Off-Day',ex:[]};
+    }
+    return b;
+  }
+
+  const DEF={
+    mode:'coach',clientTab:'dash',coachTab:'prog',selectedDay:'PZT',activeAthleteId:'sami',
+    triageFilter:'all',showVolumePanel:false,showArchiveDrawer:false,builderDay:'PZT',
+    expandedExId:null,copyPopoverExId:null,programBackup:null,lastDispatchInfo:null,
+    athletes:[
+      {
+        id:'sami',name:'Sami',phone:'905551112233',archived:false,age:22,height:175,
+        startWeight:95.5,weight:91.2,targetWeight:79.0,waist:96.0,prevWeight:92.1,prevWaist:97.5,
+        goal:'Definasyon (Yağ Yakımı)',env:'Ticari Salon (Tam Ekipman)',daysPerWeek:5,
+        injury:'Yok (Ağır serbest squat yerine 45° Leg Press tercih edilir)',
+        coachClinicNote:'Vardiya sonrası geç saat idmanlarında kafeini 17:00 sonrası kes. Haftalık -0.7 kg yağ kaybı temposu ideal.',
+        pinnedNote:'Bu hafta tüm ana itiş ve çekişlerde 1 RIR disiplinini koru, akşam öğününde ekstra sodyumdan kaçın.',
+        programMeta:{name:'HANBAY Definasyon PPL/UL Hibrit v2',weeks:6,updatedAt:'Bugün 14:20',publishedBanner:true},
+        packageDaysLeft:18,feeTotal:6500,feePaid:6500,streak:12,waterMl:2750,waterTarget:3500,steps:8450,stepTarget:10000,
+        cardio:{type:'LISS Eğimli Yürüyüş',duration:30,hr:'125-135 BPM',note:'İdman sonu %10 eğim 5.2 hız.'},
+        readiness:{sleep:8,energy:8,joint:'Yok'},
+        macros:{train:{kcal:2350,p:195,c:235,f:68},off:{kcal:2050,p:195,c:160,f:70}},
+        meals:[
+          {id:'m1',title:'Öğün 1 • Sabah Protein & Yulaf',items:[{name:'Tam Yumurta',gram:180,p:22,c:2,f:18,kcal:260,alt:'200g Lor + 2 Yumurta'},{name:'Yulaf Ezmesi',gram:60,p:7,c:38,f:4,kcal:220,alt:'60g Pirinç Unu'}]},
+          {id:'m2',title:'Öğün 2 • İdman Öncesi',items:[{name:'Tavuk Göğsü',gram:200,p:46,c:0,f:5,kcal:230,alt:'200g Hindi Göğsü'},{name:'Basmati Pirinç (Pişmiş)',gram:220,p:6,c:62,f:1,kcal:280,alt:'250g Patates'}]},
+          {id:'m3',title:'Öğün 3 • İdman Sonrası',items:[{name:'Whey + Pirinç Patlağı',gram:75,p:26,c:36,f:2,kcal:266,alt:'180g Tavuk + 150g Pirinç'}]}
+        ],
+        supplements:[
+          {time:'Sabah',name:'Vitamin D3K2 + Multivitamin',done:true},
+          {time:'İdman Öncesi',name:'Elektrolit + 5g Kreatin',done:true},
+          {time:'Gece',name:'ZMA + Magnezyum Bisglisinat',done:false}
+        ],
+        checkinPending:true,videoPending:false,videoNote:'45° Leg Press son set form kontrolü.',
+        hudReport:{exercise:'45° Leg Press',preset:'Kalça – Diz – Bilek',angle:86.5,tempo:'Eks: 3.1s • Dip: 0.6s • Kon: 1.2s | Toplam: 4.9s',note:'Alt noktada diz açısı 86.5°, bel pedden kalkmıyor.',updatedAt:'Dün 20:15'},
+        decisions:[{date:'Paz 09:40',action:'-20g Karbonhidrat (Off-Day)',note:'Yağ yakım ivmesi korundu, bel 1.5 cm inceldi.'}],
+        ba:{beforeImg:'',afterImg:''},program:mkSplit('PPL')
+      },
+      {
+        id:'burak',name:'Burak',phone:'905554443322',archived:false,age:24,height:182,
+        startWeight:74.0,weight:78.4,targetWeight:84.0,waist:81.5,prevWeight:77.9,prevWaist:81.2,
+        goal:'Lean Bulk (Temiz Kas Kütlesi)',env:'Ticari Salon',daysPerWeek:4,
+        injury:'Sol ön omuz hassasiyeti — Dips yerine Machine Press',
+        coachClinicNote:'İtiş günlerinde omuz ısınmasını 2 set daha uzat.',
+        pinnedNote:'Sol omuz hassasiyeti bildirdiğin için incline press açısını 30° tut.',
+        programMeta:{name:'HANBAY Lean Bulk Upper/Lower',weeks:8,updatedAt:'Dün 19:10',publishedBanner:false},
+        packageDaysLeft:12,feeTotal:3000,feePaid:2000,streak:8,waterMl:2200,waterTarget:3200,steps:7100,stepTarget:8000,
+        cardio:{type:'LISS Hafif Tempo',duration:20,hr:'115-125 BPM',note:'Haftada 3 gün.'},
+        readiness:{sleep:7,energy:7,joint:'Omuz'},
+        macros:{train:{kcal:3050,p:175,c:410,f:78},off:{kcal:2750,p:175,c:340,f:76}},
+        meals:[{id:'bm1',title:'Öğün 1 • Kahvaltı',items:[{name:'Yulaf + Muz + Fıstık Ezmesi',gram:120,p:14,c:78,f:14,kcal:494,alt:'Pirinç Unu + Whey'}]}],
+        supplements:[{time:'Sabah',name:'D3K2 + Omega-3',done:true},{time:'İdman Sonrası',name:'5g Kreatin',done:false}],
+        checkinPending:false,videoPending:true,videoNote:'Incline Dumbbell Press 30 kg form videosu yüklendi.',
+        hudReport:{exercise:'Incline Dumbbell Press',preset:'Omuz – Dirsek – Bilek',angle:78.2,tempo:'Eks: 2.8s • Dip: 0.4s • Kon: 1.0s | Toplam: 4.2s',note:'Sol omuz stabilitesi iyi.',updatedAt:'Bugün 11:10'},
+        decisions:[],ba:{beforeImg:'',afterImg:''},program:mkSplit('UL4')
+      },
+      {
+        id:'baris',name:'Barış',phone:'905559998877',archived:false,age:26,height:178,
+        startWeight:86.0,weight:83.5,targetWeight:80.0,waist:87.0,prevWeight:84.1,prevWaist:88.0,
+        goal:'Rekompozisyon',env:'Ticari Salon',daysPerWeek:4,
+        injury:'Yok',coachClinicNote:'Paket yenileme dönemi yaklaştı.',
+        pinnedNote:'Adım hedefini 9.000 altına düşürme.',
+        programMeta:{name:'HANBAY Recomp 4 Gün',weeks:4,updatedAt:'3 gün önce',publishedBanner:false},
+        packageDaysLeft:3,feeTotal:3000,feePaid:3000,streak:6,waterMl:2500,waterTarget:3000,steps:9100,stepTarget:9000,
+        cardio:{type:'HIIT Bisiklet',duration:20,hr:'135-150 BPM',note:'İdman sonrası 20 dk.'},
+        readiness:{sleep:8,energy:8,joint:'Yok'},
+        macros:{train:{kcal:2550,p:185,c:270,f:75},off:{kcal:2300,p:185,c:210,f:75}},
+        meals:[{id:'brm1',title:'Öğün 1',items:[{name:'Yumurta + Lor',gram:250,p:34,c:4,f:16,kcal:296,alt:'Whey + Yulaf'}]}],
+        supplements:[{time:'Gece',name:'Magnezyum + ZMA',done:true}],
+        checkinPending:false,videoPending:false,videoNote:'',hudReport:null,
+        decisions:[],ba:{beforeImg:'',afterImg:''},program:mkSplit('UL4')
+      }
+    ]
+  };
+
+  let st=load();
+  let modal='',toastT=null,restI=null,restSec=0;
+  let hud={open:false,ex:'Form Analizi',src:'sim',vUrl:'',stream:null,anim:null,ph:0,play:true,spd:1,grid:true,pre:'knee',pts:JSON.parse(JSON.stringify(HPRE.knee.pts)),drag:-1,tPh:'idle',pStart:0,ecc:0,pau:0,con:0,reps:0,tId:null};
+  let qrScan={open:false,stream:null,timer:null,status:'Kamera veya QR görseli bekleniyor...'};
+
+  function load(){
+    try{const r=Store.get(KEY);return r?Object.assign(JSON.parse(JSON.stringify(DEF)),JSON.parse(r)):JSON.parse(JSON.stringify(DEF));}
+    catch(e){return JSON.parse(JSON.stringify(DEF));}
+  }
+  function save(){try{Store.set(KEY,JSON.stringify(st));}catch(e){}}
+  function haptic(){try{if(navigator.vibrate)navigator.vibrate(10);}catch(e){}}
+  function toast(m){
+    let e=document.getElementById('hb-t');
+    if(!e){e=document.createElement('div');e.id='hb-t';e.className='toast';document.body.appendChild(e);}
+    e.textContent=m;e.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>e.style.display='none',2800);
+  }
+  function ath(){
+    const act=st.athletes.filter(a=>!a.archived);
+    let f=act.find(a=>a.id===st.activeAthleteId);
+    if(!f&&act.length){f=act[0];st.activeAthleteId=f.id;}
+    return f||st.athletes[0];
+  }
+  function pRep(v){const s=String(v||'10').trim();return s.includes('-')?(Number(s.split('-')[0])||10):(Number(s)||10);}
+  function prevBench(ex){
+    const ws=(ex.sets||[]).filter(s=>s.type!=='W');
+    const r=ws[0]||(ex.sets&&ex.sets[0])||{kg:0,reps:'10'};
+    const bk=Number(r.kg)||0,br=pRep(r.reps),pk=Math.max(0,bk-2.5);
+    const pe=pk>0?Math.round(pk*(1+br/30)):0;
+    const pt=ws.reduce((sum,s)=>sum+(Math.max(0,(Number(s.kg)||0)-2.5)*pRep(s.reps)),0);
+    return{pk,pr:br,pe,pt:Math.round(pt)};
+  }
+  function evalPR(ex){
+    const p=prevBench(ex);let pr=false,ck=0,ce=0,ct=0;
+    (ex.sets||[]).forEach(s=>{
+      if(s.type==='W')return;
+      const k=Number(s.kg)||0,r=pRep(s.reps);
+      if(s.done&&k>0&&r>0){
+        ct+=k*r;const e=Math.round(k*(1+r/30));
+        if(k>ck)ck=k;if(e>ce)ce=e;
+        if(k>p.pk||(p.pe>0&&e>p.pe))pr=true;
+      }
+    });
+    return{pr,ck,ce,ct:Math.round(ct),td:Math.round(ct-p.pt),p};
+  }
+  function sessStats(d){
+    if(!d||d.isOff)return{cur:0,prev:0,delta:0,prs:0};
+    let cur=0,prev=0,prs=0;
+    (d.ex||[]).forEach(x=>{const e=evalPR(x);cur+=e.ct;prev+=e.p.pt;if(e.pr)prs++;});
+    return{cur,prev,delta:cur-prev,prs};
+  }
+  function calcComp(a){
+    const d=a.program[st.selectedDay]||{isOff:true,ex:[]};
+    let ts=0,ds=0;(d.ex||[]).forEach(x=>x.sets.forEach(s=>{ts++;if(s.done)ds++;}));
+    const sp=ts?Math.round((ds/ts)*100):100;
+    const wp=Math.min(100,Math.round((a.waterMl/Math.max(1,a.waterTarget))*100));
+    const stp=Math.min(100,Math.round((a.steps/Math.max(1,a.stepTarget))*100));
+    const sd=(a.supplements||[]).filter(s=>s.done).length;
+    const sup=(a.supplements||[]).length?Math.round((sd/a.supplements.length)*100):100;
+    return{tot:Math.round(sp*.4+wp*.2+stp*.25+sup*.15),sp,wp,stp,ts,ds};
+  }
+  function calcVol(a){
+    const mp={};MUSCLES.forEach(m=>mp[m]=0);
+    let act=0,tot=0;
+    DAYS.forEach(d=>{
+      const day=a.program[d];if(!day||day.isOff)return;act++;
+      (day.ex||[]).forEach(x=>{const ef=(x.sets||[]).filter(s=>s.type!=='W').length;mp[mp[x.muscle]!==undefined?x.muscle:'Göğüs']+=ef;tot+=ef;});
+    });
+    return{
+      act,off:7-act,tot,
+      list:MUSCLES.map(m=>{const s=mp[m];return s<8?{m,s,st:'MEV ↓',c:'ba',b:'a'}:(s>18?{m,s,st:'MRV ↑',c:'br',b:''}:{m,s,st:'MAV ✓',c:'bg',b:'g'});})
+    };
+  }
+  function beep(p){
+    try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.type=p==='bell'?'triangle':'sine';o.frequency.value=p==='low'?440:880;g.gain.setValueAtTime(.18,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.35);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.36);}catch(e){}
+  }
+  function startRest(sec){
+    clearInterval(restI);restSec=sec;render();
+    restI=setInterval(()=>{
+      restSec--;
+      if(restSec<=0){clearInterval(restI);restSec=0;beep('bell');toast('⏱️ Dinlenme bitti! Yeni sete gir.');}
+      const el=document.getElementById('rest-val');if(el)el.textContent=restSec+' sn';else render();
+    },1000);
+  }
+  function jConflict(ex,j){
+    if(!j||j==='Yok')return false;const t=ex.jointTag||'Genel';
+    if((j==='Omuz'&&t==='Omuz Dostu')||(j==='Bel'&&t==='Bel Dostu')||(j==='Diz'&&t==='Diz Dostu'))return false;
+    return(j==='Omuz'&&(ex.muscle==='Göğüs'||ex.muscle==='Omuz'))||(j==='Bel'&&(ex.muscle==='Sırt'||ex.muscle==='Bacak'))||(j==='Diz'&&ex.muscle==='Bacak');
+  }
+  function progTxt(a){
+    const L=[`🔥 *HANBAY COACHING • HAFTALIK PROGRAM*`,`👤 Sporcu: *${a.name}* | Blok: *${a.programMeta.name}* (${a.programMeta.weeks} Hafta)`,`🎯 Hedef: ${a.goal} | Kardiyo: ${a.cardio.type} (${a.cardio.duration} dk)`,`📌 Koç Notu: ${a.pinnedNote}`,`────────────────────`];
+    DAYS.forEach(d=>{
+      const day=a.program[d];if(!day)return;
+      if(day.isOff)L.push(`*${DFULL[d]}*: 🛌 ${day.title}`);
+      else{
+        L.push(`\n*${DFULL[d]} — ${day.title}*`);
+        (day.ex||[]).forEach((x,i)=>{const ef=x.sets.filter(s=>s.type!=='W'),f=ef[0]||x.sets[0]||{kg:0,reps:'10',rir:2,rest:90};L.push(`${i+1}. ${x.name} → ${ef.length}x${f.reps} (${f.kg}kg • RIR ${f.rir} • ${f.rest}sn)`);});
+      }
+    });
+    return L.join('\n');
+  }
+
+  // --- QR Matrix Generator & Card Exporter ---
+  function buildSyncPayload(a){
+    const slim={v:38,n:a.name,g:a.goal,pn:a.pinnedNote,pm:a.programMeta,mc:a.macros,cd:a.cardio,pr:a.program};
+    return 'HANBAY38:' + btoa(unescape(encodeURIComponent(JSON.stringify(slim))));
+  }
+  function parseSyncPayload(raw){
+    const clean=String(raw||'').trim();
+    const b64=clean.startsWith('HANBAY38:')?clean.slice(9):(clean.startsWith('HANBAY37:')?clean.slice(9):clean);
+    const obj=JSON.parse(decodeURIComponent(escape(atob(b64))));
+    if(!obj||(!obj.pr&&!obj.program))throw new Error('Invalid');
+    return obj;
+  }
+  function buildQrMatrix(text){
+    const N=33,m=Array.from({length:N},()=>Array(N).fill(null));
+    const finder=(r,c)=>{
+      for(let i=-1;i<=7;i++)for(let j=-1;j<=7;j++){
+        const rr=r+i,cc=c+j;if(rr<0||rr>=N||cc<0||cc>=N)continue;
+        const on=i>=0&&i<=6&&j>=0&&j<=6&&(i===0||i===6||j===0||j===6||(i>=2&&i<=4&&j>=2&&j<=4));
+        m[rr][cc]=on?1:0;
+      }
+    };
+    finder(0,0);finder(0,N-7);finder(N-7,0);
+    for(let i=8;i<N-8;i++){if(m[6][i]===null)m[6][i]=i%2===0?1:0;if(m[i][6]===null)m[i][6]=i%2===0?1:0;}
+    for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)m[24+i][24+j]=(Math.abs(i)===2||Math.abs(j)===2||(i===0&&j===0))?1:0;
+    let h1=2166136261,h2=16777619;
+    const bytes=[];
+    for(let i=0;i<text.length;i++){
+      const ch=text.charCodeAt(i);
+      h1^=ch;h1=Math.imul(h1,16777619);
+      h2^=(ch+i);h2=Math.imul(h2,2246822519);
+      bytes.push((ch^(h1>>>8))&255);
+    }
+    let idx=0;
+    for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+      if(m[r][c]!==null)continue;
+      const b=bytes[(idx+r*7+c*13)%Math.max(1,bytes.length)]^((h1>>>(idx%24))&255)^((h2>>>((r+c)%24))&255);
+      m[r][c]=((b>>((idx++)%8))&1);
+    }
+    return m;
+  }
+  function drawQrToCanvas(canvas,payload,size){
+    if(!canvas)return;
+    const mat=buildQrMatrix(payload),N=mat.length,quiet=2,tot=N+quiet*2;
+    canvas.width=size;canvas.height=size;
+    const ctx=canvas.getContext('2d'),cell=size/tot;
+    ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,size,size);
+    ctx.fillStyle='#09090B';
+    for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+      if(mat[r][c])ctx.fillRect(Math.floor((c+quiet)*cell),Math.floor((r+quiet)*cell),Math.ceil(cell),Math.ceil(cell));
+    }
+    const bw=size*0.22,bx=(size-bw)/2;
+    ctx.fillStyle='#FFFFFF';ctx.fillRect(bx-3,bx-3,bw+6,bw+6);
+    ctx.fillStyle='#09090B';ctx.fillRect(bx,bx,bw,bw);
+    ctx.strokeStyle='#EF4444';ctx.lineWidth=Math.max(2,size*0.012);ctx.strokeRect(bx,bx,bw,bw);
+    ctx.fillStyle='#EF4444';ctx.font=`900 ${Math.round(bw*0.44)}px sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText('HB',size/2,size/2+1);
+  }
+  function exportQrCardPNG(a){
+    const payload=buildSyncPayload(a);
+    const c=document.createElement('canvas');c.width=900;c.height=1180;
+    const ctx=c.getContext('2d');
+    ctx.fillStyle='#09090B';ctx.fillRect(0,0,900,1180);
+    ctx.strokeStyle='#EF4444';ctx.lineWidth=5;ctx.strokeRect(26,26,848,1128);
+    ctx.fillStyle='#EF4444';ctx.font='800 22px sans-serif';ctx.fillText('HANBAY COACHING • SPORCU QR EŞLEŞME KARTI',64,84);
+    ctx.fillStyle='#F4F4F5';ctx.font='800 46px sans-serif';ctx.fillText(a.name.toUpperCase(),64,142);
+    ctx.fillStyle='#A1A1AA';ctx.font='600 21px sans-serif';ctx.fillText(`${a.programMeta.name} • ${a.programMeta.weeks} Hafta`,64,178);
+    const qrCan=document.createElement('canvas');
+    drawQrToCanvas(qrCan,payload,480);
+    ctx.fillStyle='#FFFFFF';ctx.fillRect(190,220,520,520);
+    ctx.drawImage(qrCan,210,240,480,480);
+    ctx.fillStyle='#121216';ctx.fillRect(64,780,772,240);
+    ctx.strokeStyle='#27272A';ctx.lineWidth=2;ctx.strokeRect(64,780,772,240);
+    ctx.fillStyle='#6EE7B7';ctx.font='800 21px sans-serif';
+    ctx.fillText(`TRAINING: ${a.macros.train.kcal} KCAL (${a.macros.train.p}P / ${a.macros.train.c}K / ${a.macros.train.f}Y)`,92,828);
+    ctx.fillStyle='#FCD34D';
+    ctx.fillText(`OFF-DAY: ${a.macros.off.kcal} KCAL (${a.macros.off.p}P / ${a.macros.off.c}K / ${a.macros.off.f}Y)`,92,868);
+    ctx.fillStyle='#E4E4E7';ctx.font='500 19px sans-serif';
+    ctx.fillText('Danışan PWA → Profil → "QR / Senkron Kodu Yükle" ekranından',92,922);
+    ctx.fillText('bu kartı yükleyerek veya okutarak programını anında eşleştir.',92,952);
+    ctx.fillStyle='#71717A';ctx.font='800 18px sans-serif';ctx.fillText('HANBAY PERFORMANCE SYSTEM • INSTANT SYNC v38',64,1105);
+    const link=document.createElement('a');link.href=c.toDataURL('image/png');link.download=`HANBAY_QR_${a.name}.png`;link.click();
+    toast('📲 Sporcu QR Eşleşme Kartı PNG indirildi!');
+  }
+
+  function exportKarnePNG(a){
+    const comp=calcComp(a),c=document.createElement('canvas');c.width=900;c.height=1120;
+    const ctx=c.getContext('2d');
+    ctx.fillStyle='#09090B';ctx.fillRect(0,0,900,1120);ctx.strokeStyle='#EF4444';ctx.lineWidth=4;ctx.strokeRect(24,24,852,1072);
+    ctx.fillStyle='#EF4444';ctx.font='800 22px sans-serif';ctx.fillText('HANBAY COACHING • HAFTALIK PERFORMANS KARNESİ',56,78);
+    ctx.fillStyle='#F4F4F5';ctx.font='800 44px sans-serif';ctx.fillText(a.name.toUpperCase(),56,134);
+    ctx.fillStyle='#A1A1AA';ctx.font='600 20px sans-serif';ctx.fillText(`${a.goal} • ${a.programMeta.name}`,56,168);
+    [{l:'GENEL UYUM',v:`%${comp.tot}`,col:'#10B981'},{l:'GÜNCEL KİLO',v:`${a.weight} kg`,col:'#F4F4F5'},{l:'BEL ÇEVRESİ',v:`${a.waist} cm`,col:'#F4F4F5'},{l:'DİSİPLİN SERİSİ',v:`${a.streak} GÜN`,col:'#EF4444'}].forEach((b,i)=>{
+      const x=56+(i%2)*400,y=210+Math.floor(i/2)*165;
+      ctx.fillStyle='#121216';ctx.fillRect(x,y,380,145);ctx.strokeStyle='#27272A';ctx.lineWidth=2;ctx.strokeRect(x,y,380,145);
+      ctx.fillStyle='#A1A1AA';ctx.font='700 18px sans-serif';ctx.fillText(b.l,x+24,y+44);
+      ctx.fillStyle=b.col;ctx.font='800 44px sans-serif';ctx.fillText(b.v,x+24,y+108);
+    });
+    ctx.fillStyle='#121216';ctx.fillRect(56,560,780,220);ctx.fillStyle='#EF4444';ctx.font='800 20px sans-serif';ctx.fillText('KOÇ ODAK NOTU & MAKRO HEDEFİ',80,602);
+    ctx.fillStyle='#F4F4F5';ctx.font='600 20px sans-serif';ctx.fillText(`Training: ${a.macros.train.kcal} kcal (${a.macros.train.p}P / ${a.macros.train.c}K / ${a.macros.train.f}Y)`,80,646);
+    ctx.fillStyle='#D4D4D8';ctx.font='500 19px sans-serif';ctx.fillText(a.pinnedNote.slice(0,68),80,695);
+    ctx.fillStyle='#71717A';ctx.font='700 18px sans-serif';ctx.fillText('HANBAY PERFORMANCE SYSTEM',56,1055);
+    const link=document.createElement('a');link.href=c.toDataURL('image/png');link.download=`HANBAY_Karne_${a.name}.png`;link.click();
+    toast('🏆 Haftalık Karne PNG indirildi!');
+  }
+
+  function exportPhysiquePNG(a){
+    const c=document.createElement('canvas');c.width=1080;c.height=1350;const ctx=c.getContext('2d');
+    ctx.fillStyle='#09090B';ctx.fillRect(0,0,1080,1350);ctx.strokeStyle='#EF4444';ctx.lineWidth=6;ctx.strokeRect(28,28,1024,1294);
+    ctx.fillStyle='#EF4444';ctx.font='800 26px sans-serif';ctx.fillText('HANBAY COACHING • PHYSIQUE TRANSFORMATION',64,88);
+    ctx.fillStyle='#F4F4F5';ctx.font='800 50px sans-serif';ctx.fillText(a.name.toUpperCase(),64,152);
+    const wd=(a.weight-a.startWeight).toFixed(1),wds=`${Number(wd)>0?'+':''}${wd} kg`;
+    [{l:'BAŞLANGIÇ',v:`${a.startWeight} kg`,col:'#F4F4F5'},{l:'GÜNCEL FORM',v:`${a.weight} kg (${wds})`,col:'#10B981'},{l:'BEL / SERİ',v:`${a.waist} cm • ${a.streak}g`,col:'#F59E0B'}].forEach((b,i)=>{
+      const bx=64+i*324;ctx.fillStyle='#121216';ctx.fillRect(bx,224,304,108);ctx.strokeStyle='#27272A';ctx.lineWidth=2;ctx.strokeRect(bx,224,304,108);
+      ctx.fillStyle='#A1A1AA';ctx.font='700 17px sans-serif';ctx.fillText(b.l,bx+20,260);
+      ctx.fillStyle=b.col;ctx.font='800 30px sans-serif';ctx.fillText(b.v,bx+20,308);
+    });
+    const ld=s=>new Promise(res=>{if(!s)return res(null);const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=s;});
+    Promise.all([ld(a.ba.beforeImg),ld(a.ba.afterImg)]).then(([im1,im2])=>{
+      const slot=(im,x,y,w,h,tag,sub)=>{
+        ctx.fillStyle='#121216';ctx.fillRect(x,y,w,h);ctx.strokeStyle='#27272A';ctx.lineWidth=3;ctx.strokeRect(x,y,w,h);
+        if(im){const r=Math.max(w/im.width,h/im.height),nw=im.width*r,nh=im.height*r;ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.drawImage(im,x+(w-nw)/2,y+(h-nh)/2,nw,nh);ctx.restore();}
+        else{ctx.fillStyle='#A1A1AA';ctx.font='700 24px sans-serif';ctx.fillText(sub,x+85,y+h/2);}
+        ctx.fillStyle='rgba(9,9,11,.88)';ctx.fillRect(x+18,y+18,220,48);ctx.strokeStyle='#EF4444';ctx.lineWidth=2;ctx.strokeRect(x+18,y+18,220,48);
+        ctx.fillStyle='#FFF';ctx.font='800 20px sans-serif';ctx.fillText(tag,x+32,y+49);
+      };
+      slot(im1,64,364,460,690,`ÖNCE • ${a.startWeight} KG`,'BAŞLANGIÇ FORMU');
+      slot(im2,556,364,460,690,`SONRA • ${a.weight} KG`,'GÜNCEL FORM');
+      ctx.fillStyle='#71717A';ctx.font='800 20px sans-serif';ctx.fillText('HANBAY COACHING • PHYSIQUE STUDIO',64,1278);
+      const link=document.createElement('a');link.href=c.toDataURL('image/png');link.download=`HANBAY_Donusum_${a.name}.png`;link.click();
+      toast('📸 Dönüşüm Kartı PNG indirildi!');
+    });
+  }
+
+  // --- Biyomekanik HUD Helpers ---
+  function hudAngle(pts){
+    const [a,b,c]=pts,v1x=a.x-b.x,v1y=a.y-b.y,v2x=c.x-b.x,v2y=c.y-b.y;
+    const m1=Math.hypot(v1x,v1y),m2=Math.hypot(v2x,v2y);if(!m1||!m2)return 0;
+    return Math.round((Math.acos(Math.max(-1,Math.min(1,(v1x*v2x+v1y*v2y)/(m1*m2))))*180/Math.PI)*10)/10;
+  }
+  function stopHud(){
+    if(hud.stream){try{hud.stream.getTracks().forEach(t=>t.stop());}catch(e){}hud.stream=null;}
+    if(hud.anim){cancelAnimationFrame(hud.anim);hud.anim=null;}
+    if(hud.tId){clearInterval(hud.tId);hud.tId=null;}
+  }
+  function startHudSim(){
+    if(hud.anim)cancelAnimationFrame(hud.anim);
+    const loop=()=>{
+      if(!hud.open||hud.src!=='sim')return;
+      const cv=document.getElementById('hud-cv');
+      if(cv){
+        const ctx=cv.getContext('2d'),w=cv.width=480,h=cv.height=360;
+        if(hud.play)hud.ph+=0.032*hud.spd;
+        ctx.fillStyle='#07070A';ctx.fillRect(0,0,w,h);
+        const wv=(Math.sin(hud.ph)+1)/2;
+        const p0={x:(hud.pts[0].x/100)*w,y:(hud.pts[0].y/100)*h};
+        const p1={x:(hud.pts[1].x/100)*w,y:(hud.pts[1].y/100)*h};
+        const p2={x:(hud.pts[2].x/100)*w+Math.cos(hud.ph)*16,y:(hud.pts[2].y/100)*h+Math.sin(hud.ph)*24};
+        ctx.strokeStyle='rgba(6,182,212,.32)';ctx.lineWidth=14;ctx.lineCap='round';
+        ctx.beginPath();ctx.moveTo(p0.x,p0.y);ctx.lineTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();
+        ctx.fillStyle=wv>.5?'#10B981':'#EF4444';ctx.fillRect(14,h-36-(h-90)*wv,8,(h-90)*wv);
+        ctx.fillStyle='#A1A1AA';ctx.font='700 11px sans-serif';
+        ctx.fillText(wv>.5?'FAZ: KONSANTRİK (İTİŞ / ÇEKİŞ)':'FAZ: EKSANTRİK (KONTROLLÜ İNİŞ)',30,h-16);
+      }
+      hud.anim=requestAnimationFrame(loop);
+    };
+    hud.anim=requestAnimationFrame(loop);
+  }
+  function bindHudDrag(){
+    const svg=document.getElementById('hud-svg');if(!svg)return;
+    const pt=e=>{const r=svg.getBoundingClientRect(),cx=e.touches?e.touches[0].clientX:e.clientX,cy=e.touches?e.touches[0].clientY:e.clientY;return{x:Math.max(4,Math.min(96,((cx-r.left)/r.width)*100)),y:Math.max(6,Math.min(94,((cy-r.top)/r.height)*100))};};
+    const dn=e=>{const p=pt(e);let ni=-1,md=14;hud.pts.forEach((q,i)=>{const d=Math.hypot(q.x-p.x,q.y-p.y);if(d<md){md=d;ni=i;}});if(ni>=0){hud.drag=ni;e.preventDefault();}};
+    const mv=e=>{
+      if(hud.drag<0)return;e.preventDefault();hud.pts[hud.drag]=pt(e);
+      const ang=hudAngle(hud.pts),rd=document.getElementById('hud-ang');if(rd)rd.textContent=`${ang.toFixed(1)}°`;
+      const pl=document.getElementById('hud-pl');if(pl)pl.setAttribute('points',hud.pts.map(q=>`${q.x},${q.y}`).join(' '));
+      const ac=document.getElementById('hud-ac');if(ac){ac.setAttribute('cx',hud.pts[1].x);ac.setAttribute('cy',hud.pts[1].y);}
+      hud.pts.forEach((q,i)=>{const c=document.getElementById('hn'+i),t=document.getElementById('hl'+i);if(c){c.setAttribute('cx',q.x);c.setAttribute('cy',q.y);}if(t){t.setAttribute('x',q.x+2);t.setAttribute('y',q.y-2);}});
+    };
+    const up=()=>{hud.drag=-1;};
+    svg.onmousedown=dn;svg.ontouchstart=dn;window.onmousemove=mv;window.ontouchmove=mv;window.onmouseup=up;window.ontouchend=up;
+  }
+
+  // --- QR Scanner Helpers ---
+  function stopQrScan(){
+    if(qrScan.stream){try{qrScan.stream.getTracks().forEach(t=>t.stop());}catch(e){}qrScan.stream=null;}
+    if(qrScan.timer){clearInterval(qrScan.timer);qrScan.timer=null;}
+  }
+  function applyDecodedSync(obj){
+    const a=ath();
+    if(obj.pr||obj.program)a.program=obj.pr||obj.program;
+    if(obj.mc||obj.macros)a.macros=obj.mc||obj.macros;
+    if(obj.pn||obj.pinnedNote)a.pinnedNote=obj.pn||obj.pinnedNote;
+    if(obj.cd||obj.cardio)a.cardio=obj.cd||obj.cardio;
+    if(obj.pm||obj.programMeta)a.programMeta=Object.assign({},a.programMeta,obj.pm||obj.programMeta,{updatedAt:'QR ile Az Önce',publishedBanner:true});
+    save();stopQrScan();qrScan.open=false;modal='';render();
+    toast('🎉 QR Eşleşme Tamamlandı! Program ve makrolar yüklendi.');
+  }
+
+  function renderHudModal(){
+    if(!hud.open)return'';
+    const a=ath(),ang=hudAngle(hud.pts),pre=HPRE[hud.pre]||HPRE.knee,tot=(hud.ecc+hud.pau+hud.con).toFixed(1);
+    return `<div class="mbk" onclick="if(event.target===this)HB.closeHud()"><div class="mbox" style="border-color:rgba(239,68,68,.55)">
+      <div class="ch"><div><div class="ct">📐 Biyomekanik HUD Form Stüdyosu</div><div style="font-size:11px;color:var(--mut)">${a.name} • <strong>${hud.ex}</strong></div></div><button class="btn bdrk bxs" onclick="HB.closeHud()">✕</button></div>
+      <div class="g3" style="margin-bottom:8px">
+        <button class="btn ${hud.src==='sim'?'bred':'bdrk'} bxs" onclick="HB.hudSrc('sim')">🧬 Simülasyon</button>
+        <label class="btn ${hud.src==='video'?'bred':'bdrk'} bxs" style="text-align:center">🎞️ Video <input type="file" accept="video/*" style="display:none" onchange="HB.hudVid(this)"/></label>
+        <button class="btn ${hud.src==='camera'?'bred':'bdrk'} bxs" onclick="HB.hudCam()">📷 Kamera</button>
+      </div>
+      <div class="hud-box" style="margin-bottom:8px">
+        <div style="position:absolute;top:8px;left:8px;z-index:6;background:rgba(9,9,11,.88);border:1px solid rgba(239,68,68,.5);border-radius:8px;padding:3px 8px;font-size:10px;font-weight:800;pointer-events:none">🎯 ${pre.lbl}</div>
+        <div id="hud-ang" style="position:absolute;top:8px;right:8px;z-index:6;background:rgba(9,9,11,.9);border:1px solid rgba(16,185,129,.55);border-radius:8px;padding:3px 9px;font-size:13px;font-weight:900;color:#6EE7B7;pointer-events:none">${ang.toFixed(1)}°</div>
+        ${hud.src==='sim'?`<canvas id="hud-cv"></canvas>`:''}
+        ${hud.src==='video'?`<video id="hud-ve" src="${hud.vUrl}" playsinline loop muted autoplay></video>`:''}
+        ${hud.src==='camera'?`<video id="hud-ce" playsinline autoplay muted></video>`:''}
+        ${hud.grid?`<div class="grd"></div>`:''}
+        <svg id="hud-svg" class="hud-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <circle id="hud-ac" cx="${hud.pts[1].x}" cy="${hud.pts[1].y}" r="8" fill="none" stroke="#06B6D4" stroke-width=".6" stroke-dasharray="1.5 1"/>
+          <polyline id="hud-pl" points="${hud.pts.map(p=>`${p.x},${p.y}`).join(' ')}" fill="none" stroke="#EF4444" stroke-width=".95"/>
+          ${hud.pts.map((p,i)=>`<circle id="hn${i}" cx="${p.x}" cy="${p.y}" r="2.7" fill="${i===1?'#06B6D4':'#EF4444'}" stroke="#FFF" stroke-width=".65"/><text id="hl${i}" x="${p.x+2}" y="${p.y-2}" fill="#F4F4F5" font-size="3.1" font-weight="800">${pre.nms[i]}</text>`).join('')}
+        </svg>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px">
+        ${Object.keys(HPRE).map(k=>`<button class="btn ${hud.pre===k?'bred':'bdrk'} bxs" onclick="HB.hudPre('${k}')">${HPRE[k].lbl}</button>`).join('')}
+        <button class="btn bdrk bxs" onclick="HB.hudGrd()">${hud.grid?'⊞ Izgara: Açık':'⊞ Izgara: Kapalı'}</button>
+      </div>
+      <div style="background:var(--c2);border:1px solid var(--bd);border-radius:10px;padding:7px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap">
+        <div style="display:flex;gap:4px"><button class="btn bdrk bxs" onclick="HB.hudStep(-.1)">⏪ -0.1s</button><button class="btn bdrk bxs" onclick="HB.hudTog()">⏯️</button><button class="btn bdrk bxs" onclick="HB.hudStep(.1)">⏩ +0.1s</button></div>
+        <div style="display:flex;gap:4px">${[.25,.5,1].map(s=>`<button class="btn ${hud.spd===s?'bred':'bdrk'} bxs" onclick="HB.hudSpd(${s})">${s}x</button>`).join('')}</div>
+      </div>
+      <div style="background:var(--c2);border:1px solid var(--bd);border-radius:11px;padding:8px;margin-bottom:8px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px"><span style="font-size:11px;font-weight:800;color:#FCA5A5">⏱️ TUT Faz Kronometresi</span><span class="bdg bg">${hud.reps} Tur • ${tot}s</span></div>
+        <div id="hud-tut" style="font-size:11.5px;font-weight:700;margin-bottom:6px">Eks: ${hud.ecc.toFixed(1)}s • Dip: ${hud.pau.toFixed(1)}s • Kon: ${hud.con.toFixed(1)}s | Toplam: ${tot}s</div>
+        <div class="g4">
+          <button class="btn ${hud.tPh==='ecc'?'bred':'bdrk'} bxs" onclick="HB.tutPh('ecc')">⬇️ Eks</button>
+          <button class="btn ${hud.tPh==='pause'?'bred':'bdrk'} bxs" onclick="HB.tutPh('pause')">⏸️ Dip</button>
+          <button class="btn ${hud.tPh==='con'?'bgrn':'bdrk'} bxs" onclick="HB.tutPh('con')">⬆️ Kon</button>
+          <button class="btn bdrk bxs" onclick="HB.tutEnd()">⏹️ Tur</button>
+        </div>
+      </div>
+      <div style="margin-bottom:8px"><span class="lbl">Biyomekanik Gözlem Notu</span><input id="hud-nt" value="${a.hudReport?.note||''}" placeholder="Örn: Alt noktada diz açısı 88°..."/></div>
+      <div class="g2"><button class="btn bdrk bsm" onclick="HB.tutRst()">🔄 Sıfırla</button><button class="btn bred bsm" onclick="HB.hudSend()">${st.mode==='client'?'📤 Koça Form Raporu Gönder':'💾 Analizi Kaydet'}</button></div>
+    </div></div>`;
+  }
+
+  function renderQrScannerModal(){
+    if(!qrScan.open)return'';
+    return `<div class="mbk" onclick="if(event.target===this)HB.closeQrModal()"><div class="mbox" style="border-color:rgba(239,68,68,.55)">
+      <div class="ch"><div class="ct">📷 QR / Senkron Kodu Yükle</div><button class="btn bdrk bxs" onclick="HB.closeQrModal()">✕</button></div>
+      <div style="font-size:12px;color:var(--mut);margin-bottom:8px">Koçunun gönderdiği <strong>HANBAY QR Eşleşme Kartını</strong> kameraya göster, galeriden görsel seç veya aşağıdaki alana senkron kodunu yapıştır.</div>
+      <div style="position:relative;width:100%;aspect-ratio:4/3;background:#07070A;border:1.5px solid var(--red);border-radius:12px;overflow:hidden;margin-bottom:8px;display:flex;align-items:center;justify-content:center">
+        <video id="qr-cam-el" playsinline autoplay muted style="width:100%;height:100%;object-fit:cover"></video>
+        <div style="position:absolute;width:62%;height:62%;border:2px solid #10B981;border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.45);pointer-events:none"></div>
+        <div id="qr-stat-lbl" style="position:absolute;bottom:8px;left:8px;right:8px;text-align:center;font-size:11px;font-weight:700;background:rgba(9,9,11,.85);padding:4px 8px;border-radius:8px">${qrScan.status}</div>
+      </div>
+      <div class="g2" style="margin-bottom:8px">
+        <button class="btn bred bsm" onclick="HB.startQrCamera()">📷 Kamerayı Başlat</button>
+        <label class="btn bdrk bsm" style="text-align:center">🖼️ QR Kartı Görseli Seç <input type="file" accept="image/*" style="display:none" onchange="HB.decodeQrFromFile(this)"/></label>
+      </div>
+      <span class="lbl">Manuel Senkron Kodu (HANBAY38:...)</span>
+      <textarea id="qr-manual-txt" rows="3" placeholder="HANBAY38:... kodunu yapıştırın"></textarea>
+      <button class="btn bgrn wf" style="margin-top:8px" onclick="HB.applyManualQrCode()">✅ Kodu Uygula & Programı Yükle</button>
+    </div></div>`;
+  }
+
+  function renderPillDock(items, activeKey, onClickFn){
+    return `<div class="pill-dock-wrap"><nav class="pill-dock">${items.map(it=>{
+      const isAct=activeKey===it.k;
+      return `<button class="pnav-btn ${isAct?'act':''}" onclick="${onClickFn}('${it.k}')" aria-label="${it.l}">
+        ${it.svg}
+        <span class="pnav-lbl">${it.l}</span>
+        ${it.dot?`<span class="pnav-dot"></span>`:''}
+      </button>`;
+    }).join('')}</nav></div>`;
+  }
+
+  function renderTop(){
+    return `<div class="top">
+      <div class="brand">
+        <div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 5V19M11 5V19M4 12H11M14.5 5V19M14.5 5H18.5C20.2 5 21 6.1 21 7.8C21 9.3 20.1 10.4 18.7 10.8C20.4 11.2 21.4 12.5 21.4 14.3C21.4 16.4 20.1 19 18 19H14.5M14.5 11.2H18.3" stroke="#EF4444" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div><div style="font-weight:800;font-size:15px;letter-spacing:.06em">HANBAY</div><div style="font-size:9.5px;color:var(--mut);letter-spacing:.1em;font-weight:700">COACHING SYSTEM</div></div>
+      </div>
+      <div class="msw">
+        <button class="mbtn ${st.mode==='client'?'act':''}" onclick="HB.mode('client')">📱 Danışan PWA</button>
+        <button class="mbtn ${st.mode==='coach'?'act':''}" onclick="HB.mode('coach')">👑 Koç Paneli</button>
+      </div>
+    </div>`;
+  }
+
+  function renderClient(a){
+    const comp=calcComp(a),day=a.program[st.selectedDay]||{isOff:true,title:'Off-Day',ex:[]},ss=sessStats(day);
+    let b=`<div class="card" style="padding:10px 12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px">
+        <span style="font-size:12px;font-weight:800;color:var(--mut)">SPORCU: <strong style="color:#fff">${a.name}</strong></span>
+        <div style="display:flex;gap:4px">${ss.prs>0?`<span class="bdg ba">🏆 ${ss.prs} PR</span>`:''}<span class="bdg br">🔥 ${a.streak} Gün Seri</span></div>
+      </div>
+      <div class="days">${DAYS.map(d=>`<button class="dp ${st.selectedDay===d?'act':''} ${a.program[d]?.isOff?'off':''}" onclick="HB.day('${d}')">${d}</button>`).join('')}</div>
+    </div>`;
+
+    if(st.clientTab==='dash'){
+      b+=`${a.programMeta?.publishedBanner?`<div class="card" style="border-color:rgba(16,185,129,.55);background:linear-gradient(135deg,#0B1F17,#121216)">
+        <div style="display:flex;justify-content:space-between;align-items:start;gap:8px">
+          <div><span class="bdg bg">🆕 YENİ PROGRAM YAYINLANDI</span><div style="font-weight:800;font-size:14px;margin-top:6px">${a.programMeta.name}</div><div style="font-size:12px;color:var(--mut);margin-top:2px">${a.programMeta.weeks} haftalık plan güncellendi (${a.programMeta.updatedAt}).</div></div>
+          <button class="btn bgrn bxs" onclick="HB.dismissBanner()">İdmana Geç →</button>
+        </div></div>`:''}
+      <div class="card" style="padding:11px 13px;border-color:rgba(239,68,68,.35)">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:11px;font-weight:800;color:#FCA5A5">🎯 AKTİF HEDEF ÖZETİ</span><span class="bdg bm">Paket: ${a.packageDaysLeft} Gün</span></div>
+        <div style="font-size:12.5px;margin-top:5px"><strong>${a.goal}</strong> • Başlangıç: ${a.startWeight}kg → Güncel: <strong>${a.weight}kg</strong> → Hedef: <strong style="color:var(--grn)">${a.targetWeight}kg</strong></div>
+      </div>
+      <div class="card"><div class="ch"><div class="ct">📌 Koç Odak Notu</div><span class="bdg ba">Pazar Check-in</span></div><div style="font-size:13px;color:#E4E4E7;background:var(--c2);padding:10px;border-radius:10px;border-left:3px solid var(--red)">${a.pinnedNote}</div></div>
+      <div class="card">
+        <div class="ch"><div class="ct">⚡ Günlük Uyum & Günün Görevi</div><span class="bdg bg">%${comp.tot} Uyum</span></div>
+        <div class="ptr" style="margin-bottom:10px"><div class="pfl g" style="width:${comp.tot}%"></div></div>
+        <div style="background:var(--c2);border:1px solid var(--bd);border-radius:12px;padding:11px;display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <div><div style="font-size:11px;color:var(--mut);font-weight:700">${DFULL[st.selectedDay].toUpperCase()}</div><div style="font-weight:800;font-size:13.5px;margin-top:2px">${day.title}</div><div style="font-size:11.5px;color:var(--mut);margin-top:2px">${day.isOff?'Aktif toparlanma & adım hedefi':`${day.ex.length} hareket • ${comp.ds}/${comp.ts} set`}</div></div>
+          <button class="btn bred bsm" onclick="HB.cTab('${day.isOff?'nutr':'work'}')">${day.isOff?'Kardiyo →':'İdmana Başla →'}</button>
+        </div>
+      </div>
+      <div class="g2">
+        <div class="card"><div style="font-size:11.5px;color:var(--mut);font-weight:700">💧 SU TAKİBİ</div><div style="font-size:17px;font-weight:800;margin:4px 0">${a.waterMl} <span style="font-size:11px;color:var(--mut)">/ ${a.waterTarget} ml</span></div><div style="display:flex;gap:5px;margin-top:6px"><button class="btn bdrk bxs" style="flex:1" onclick="HB.water(250)">+250</button><button class="btn bdrk bxs" style="flex:1" onclick="HB.water(500)">+500</button><button class="btn bdrk bxs" onclick="HB.manualM('water')">✎</button></div></div>
+        <div class="card"><div style="font-size:11.5px;color:var(--mut);font-weight:700">👟 GÜNLÜK ADIM</div><div style="font-size:17px;font-weight:800;margin:4px 0">${a.steps.toLocaleString('tr-TR')} <span style="font-size:11px;color:var(--mut)">/ ${a.stepTarget.toLocaleString('tr-TR')}</span></div><div style="display:flex;gap:5px;margin-top:6px"><button class="btn bdrk bxs" style="flex:1" onclick="HB.steps(1000)">+1.000</button><button class="btn bdrk bxs" onclick="HB.manualM('steps')">✎ Gir</button></div></div>
+      </div>
+      <button class="btn bred wf" onclick="HB.karnePNG()">🏆 Haftalık Karne PNG İndir</button>`;
+    }else if(st.clientTab==='work'){
+      b+=`<div class="card">
+        <div class="ch"><div class="ct">🧠 Hazırbulunuşluk & Eklem</div><span class="bdg ${a.readiness.joint==='Yok'?'bg':'br'}">${a.readiness.joint==='Yok'?'Sorun Yok':'⚠️ '+a.readiness.joint}</span></div>
+        <div class="g3">
+          <div class="st"><div class="sv">${a.readiness.sleep}/10</div><div class="sl">Uyku</div></div>
+          <div class="st"><div class="sv">${a.readiness.energy}/10</div><div class="sl">Enerji</div></div>
+          <div><span class="lbl">Eklem Durumu</span><select onchange="HB.joint(this.value)">${['Yok','Omuz','Bel','Diz'].map(j=>`<option value="${j}" ${a.readiness.joint===j?'selected':''}>${j}</option>`).join('')}</select></div>
+        </div>
+      </div>
+      <div class="card" style="padding:10px 12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px">
+          <div><div style="font-size:10.5px;color:var(--mut);font-weight:700">DİNLENME SAYACI</div><div id="rest-val" style="font-size:17px;font-weight:800;color:${restSec>0?'var(--red)':'#fff'}">${restSec>0?restSec+' sn':'Hazır'}</div></div>
+          <div style="display:flex;gap:5px"><button class="btn bdrk bxs" onclick="HB.rest(60)">60s</button><button class="btn bdrk bxs" onclick="HB.rest(90)">90s</button><button class="btn bdrk bxs" onclick="HB.rest(150)">150s</button></div>
+        </div>
+        ${!day.isOff?`<div style="display:flex;justify-content:space-between;align-items:center;padding-top:7px;border-top:1px solid var(--bd);font-size:11.5px">
+          <span style="color:var(--mut)">🏋️ Seans Tonajı: <strong style="color:#fff">${ss.cur.toLocaleString('tr-TR')} kg</strong></span>
+          <span class="bdg ${ss.delta>=0?'bg':'bm'}">${ss.delta>=0?`+${ss.delta.toLocaleString('tr-TR')} kg`:`${ss.delta.toLocaleString('tr-TR')} kg`} vs Önceki</span>
+        </div>`:''}
+      </div>`;
+      if(day.isOff){
+        b+=`<div class="card" style="text-align:center;padding:24px"><div style="font-size:28px">🛌</div><div style="font-weight:800;font-size:15px;margin-top:6px">${day.title}</div><div style="font-size:12px;color:var(--mut);margin-top:4px">Bugün ağırlık antrenmanı yok. Su, adım ve kardiyo hedeflerini tamamla.</div></div>`;
+      }else{
+        (day.ex||[]).forEach((x,i)=>{
+          const cf=jConflict(x,a.readiness.joint),pr=evalPR(x);
+          b+=`<div class="card ${pr.pr?'pr':''}" style="${cf?'border-color:rgba(239,68,68,.65)':''}">
+            <div style="display:flex;justify-content:space-between;align-items:start;gap:8px;margin-bottom:6px">
+              <div>
+                <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:4px"><span class="bdg bm">${x.muscle}</span><span class="bdg ${x.jointTag&&x.jointTag!=='Genel'?'bg':'bm'}">${x.jointTag||'Genel'}</span>${pr.pr?`<span class="bdg ba">🏆 YENİ REKOR!</span>`:''}</div>
+                <div style="font-weight:800;font-size:14.5px">${i+1}. ${x.name}</div>
+                <div style="font-size:11.5px;color:var(--mut);margin-top:2px">💡 ${x.cue}</div>
+                <div style="font-size:11px;color:${pr.td>=0&&pr.ct>0?'#6EE7B7':'var(--sub)'};margin-top:3px">📊 Tonaj: <strong>${pr.ct} kg</strong> / Önceki: ${pr.p.pt} kg</div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end">
+                <button class="btn bdrk bxs" onclick="HB.histModal('${x.id}')">📈 Geçmiş</button>
+                <button class="btn bdrk bxs" style="border-color:rgba(239,68,68,.45);color:#FCA5A5" onclick="HB.openHud('${x.name.replace(/'/g,'')}')">📐 HUD Analiz</button>
+              </div>
+            </div>
+            ${cf?`<div style="background:var(--rsoft);border:1px solid rgba(239,68,68,.45);border-radius:10px;padding:8px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:6px"><div style="font-size:11.5px;color:#FCA5A5">⚠️ <strong>${a.readiness.joint}:</strong> ${x.alt||'Makine alternatifi'}</div>${x.alt?`<button class="btn bred bxs" onclick="HB.swapAlt('${x.id}')">🔄 Alternatife Geç</button>`:''}</div>`:(x.alt?`<div style="font-size:11px;color:#93C5FD;margin-bottom:6px">🔄 Alternatif: ${x.alt}</div>`:'')}
+            <div style="display:grid;grid-template-columns:34px 1fr 1fr 56px 34px;gap:6px;font-size:10px;color:var(--sub);font-weight:700;padding-bottom:4px;border-bottom:1px solid var(--bd)"><div>TİP</div><div>KG</div><div>HEDEF</div><div>RIR</div><div>OK</div></div>
+            ${x.sets.map((s,si)=>`<div class="srow">
+              <button class="stb st-${s.type}" onclick="HB.cycSet('${x.id}',${si})">${s.type}</button>
+              <input type="number" step="0.5" value="${s.kg}" onchange="HB.updSet('${x.id}',${si},'kg',this.value)"/>
+              <input type="text" value="${s.reps}" onchange="HB.updSet('${x.id}',${si},'reps',this.value)"/>
+              <div style="text-align:center;font-size:11px;font-weight:700;color:var(--mut)">RIR ${s.rir}<br><span style="font-size:9.5px">${s.rest}s</span></div>
+              <button class="chk ${s.done?'dn':''}" onclick="HB.togSet('${x.id}',${si})">✓</button>
+            </div>`).join('')}
+          </div>`;
+        });
+      }
+    }else if(st.clientTab==='nutr'){
+      const off=day.isOff,m=off?a.macros.off:a.macros.train;
+      b+=`<div class="card">
+        <div class="ch"><div class="ct">🥗 Günlük Makro Hedefi</div><span class="bdg ${off?'ba':'br'}">${off?'Off-Day':'İdman Günü'}</span></div>
+        <div class="g4"><div class="st"><div class="sv" style="color:var(--red)">${m.kcal}</div><div class="sl">KCAL</div></div><div class="st"><div class="sv">${m.p}g</div><div class="sl">PROT</div></div><div class="st"><div class="sv">${m.c}g</div><div class="sl">KARB</div></div><div class="st"><div class="sv">${m.f}g</div><div class="sl">YAĞ</div></div></div>
+      </div>
+      ${(a.meals||[]).map(ml=>`<div class="card"><div class="ct" style="margin-bottom:8px">🍽️ ${ml.title}</div>${ml.items.map(it=>`<div style="padding:7px 0;border-bottom:1px solid #1E1E24"><div style="display:flex;justify-content:space-between;font-weight:700;font-size:13px"><span>${it.name}</span><span style="color:var(--red)">${it.gram}g</span></div><div style="font-size:11px;color:var(--mut)">${it.kcal} kcal • ${it.p}P / ${it.c}K / ${it.f}Y</div>${it.alt?`<div style="font-size:11px;color:#6EE7B7">🔄 Değişim: ${it.alt}</div>`:''}</div>`).join('')}</div>`).join('')}
+      <div class="card"><div class="ct" style="margin-bottom:8px">💊 Supplement Protokolü</div>${(a.supplements||[]).map((sp,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #1E1E24"><div><div style="font-size:11px;color:var(--mut);font-weight:700">${sp.time}</div><div style="font-size:13px;font-weight:700">${sp.name}</div></div><button class="chk ${sp.done?'dn':''}" onclick="HB.togSup(${i})">✓</button></div>`).join('')}</div>
+      <div class="card"><div class="ch"><div class="ct">🏃 Kardiyo</div><span class="bdg bg">${a.cardio.duration} dk</span></div><div style="font-weight:800">${a.cardio.type} • ${a.cardio.hr}</div><div style="font-size:12px;color:var(--mut);margin-top:4px">${a.cardio.note}</div></div>`;
+    }else if(st.clientTab==='check'){
+      b+=`<div class="card" style="border-color:rgba(239,68,68,.45);background:linear-gradient(135deg,#151116,#121216)">
+        <div class="ch"><div class="ct">📐 Biyomekanik HUD Form Stüdyosu</div><span class="bdg br">Kamera / Video</span></div>
+        <div style="font-size:12px;color:var(--mut);margin-bottom:8px">Videonu yükle veya kamerayı aç; 3 noktalı eklem açı ölçer ve TUT kronometresiyle koçuna teknik rapor gönder.</div>
+        ${a.hudReport?`<div style="background:var(--c2);border:1px solid var(--bd);border-radius:10px;padding:8px;margin-bottom:8px;font-size:11.5px"><strong>Son Rapor (${a.hudReport.exercise}):</strong> <span style="color:#6EE7B7">${a.hudReport.angle}°</span> • ${a.hudReport.tempo}</div>`:''}
+        <button class="btn bred wf" onclick="HB.openHud('Genel Form Kontrolü')">📐 Biyomekanik HUD Form Stüdyosunu Aç</button>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ct">📸 Pazar Check-in</div><span class="bdg ba">Haftalık</span></div>
+        <div class="g2" style="margin-bottom:8px"><div><span class="lbl">Sabah Kilo (kg)</span><input id="ci-w" type="number" step="0.1" value="${a.weight}"/></div><div><span class="lbl">Bel Çevresi (cm)</span><input id="ci-ws" type="number" step="0.5" value="${a.waist}"/></div></div>
+        <button class="btn bred wf" onclick="HB.subCheckin()">📤 Check-in Verisini Koça Gönder</button>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ct">🧬 Before / After Physique Studio</div><span class="bdg bm">Izgara</span></div>
+        <div class="bag">
+          <div class="bas"><span class="bat">ÖNCE • ${a.startWeight}kg</span>${a.ba.beforeImg?`<img src="${a.ba.beforeImg}"/>`:`<div style="font-size:11px;color:var(--mut)">Başlangıç Formu</div>`}<div class="grd"></div></div>
+          <div class="bas"><span class="bat">SONRA • ${a.weight}kg</span>${a.ba.afterImg?`<img src="${a.ba.afterImg}"/>`:`<div style="font-size:11px;color:var(--mut)">Güncel Form</div>`}<div class="grd"></div></div>
+        </div>
+        <div class="g2" style="margin-top:8px">
+          <label class="btn bdrk bxs" style="text-align:center">📷 Önce Yükle <input type="file" accept="image/*" style="display:none" onchange="HB.upBA('beforeImg',this)"/></label>
+          <label class="btn bdrk bxs" style="text-align:center">📷 Sonra Yükle <input type="file" accept="image/*" style="display:none" onchange="HB.upBA('afterImg',this)"/></label>
+        </div>
+        <button class="btn bred wf" style="margin-top:8px" onclick="HB.physiquePNG()">📸 Dönüşüm Kartı PNG İndir</button>
+      </div>`;
+    }else if(st.clientTab==='prof'){
+      b+=`<div class="card">
+        <div class="ct" style="margin-bottom:8px">👤 Sporcu Kartı & Anında QR Eşleşme</div>
+        <div class="g2" style="margin-bottom:10px"><div class="st"><div class="sv">${a.height} cm</div><div class="sl">Boy</div></div><div class="st"><div class="sv">${a.age}</div><div class="sl">Yaş</div></div></div>
+        <div style="font-size:12px;color:var(--mut);margin-bottom:4px">Çalışma Ortamı: <strong style="color:#fff">${a.env}</strong></div>
+        <div style="font-size:12px;color:var(--mut);margin-bottom:10px">Hassasiyet: <strong style="color:#FCA5A5">${a.injury}</strong></div>
+        <button class="btn bred wf" onclick="HB.openQrScanner()">📷 QR / Senkron Kodu Yükle</button>
+      </div>`;
+    }
+
+    const clientDock=renderPillDock([
+      {k:'dash',l:'Ana Pano',svg:NAV_ICONS.dash,dot:Boolean(a.programMeta?.publishedBanner)},
+      {k:'work',l:'İdman',svg:NAV_ICONS.prog,dot:a.readiness.joint!=='Yok'},
+      {k:'nutr',l:'Beslenme',svg:NAV_ICONS.nutr,dot:false},
+      {k:'check',l:'Check-in',svg:NAV_ICONS.check,dot:Boolean(a.checkinPending)},
+      {k:'prof',l:'Profil',svg:NAV_ICONS.prof,dot:a.packageDaysLeft<5}
+    ],st.clientTab,'HB.cTab');
+    return `<div class="cnt">${b}</div>${clientDock}`;
+  }
+
+  function renderCoach(a){
+    const act=st.athletes.filter(x=>!x.archived),arc=st.athletes.filter(x=>x.archived),oth=act.filter(x=>x.id!==a.id);
+    const comp=calcComp(a),vol=calcVol(a);
+    const al=[];
+    act.forEach(x=>{
+      if(x.readiness.joint!=='Yok')al.push({t:'joint',id:x.id,n:x.name,tx:`🚨 ${x.readiness.joint} hassasiyeti`,tab:'prog'});
+      if(x.checkinPending)al.push({t:'checkin',id:x.id,n:x.name,tx:`📸 Check-in bekliyor`,tab:'check'});
+      if(x.videoPending)al.push({t:'video',id:x.id,n:x.name,tx:`🎥 HUD / Form raporu`,tab:'check'});
+      if(x.packageDaysLeft<5)al.push({t:'pkg',id:x.id,n:x.name,tx:`⏳ Paket ${x.packageDaysLeft} gün`,tab:'fin'});
+    });
+    const fal=st.triageFilter==='all'?al:al.filter(x=>x.t===st.triageFilter);
+
+    let top=`<div class="card">
+      <div class="ch"><div class="ct">👑 Aktif Danışanlar (${act.length})</div><div style="display:flex;gap:5px"><button class="btn bdrk bxs" onclick="HB.togArc()">📦 Arşiv (${arc.length})</button><button class="btn bred bxs" onclick="HB.newAthModal()">+ Yeni Danışan</button></div></div>
+      <div class="scr" style="margin-bottom:9px">${act.map(x=>`<button class="chip ${x.id===a.id?'act':''}" onclick="HB.selAth('${x.id}')">${x.name} • ${x.weight}kg</button>`).join('')}</div>
+      ${st.showArchiveDrawer?`<div style="background:#0D0D11;border:1px solid var(--bd);border-radius:11px;padding:9px;margin-bottom:9px"><div style="font-size:11.5px;font-weight:800;margin-bottom:5px">📦 Arşivlenen Danışanlar</div>${arc.length===0?`<div style="font-size:11px;color:var(--mut)">Arşiv boş.</div>`:arc.map(r=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #1E1E24"><span style="font-size:12px;font-weight:700">${r.name}</span><div style="display:flex;gap:4px"><button class="btn bgrn bxs" onclick="HB.restAth('${r.id}')">↩️ Geri Al</button><button class="btn bred bxs" onclick="HB.delAth('${r.id}')">Sil</button></div></div>`).join('')}</div>`:''}
+      <div class="scr" style="margin-bottom:7px">
+        <button class="chip ${st.triageFilter==='all'?'act':''}" onclick="HB.tFilt('all')">Tümü (${al.length})</button>
+        <button class="chip ${st.triageFilter==='joint'?'act':''}" onclick="HB.tFilt('joint')">🚨 Eklem</button>
+        <button class="chip ${st.triageFilter==='checkin'?'act':''}" onclick="HB.tFilt('checkin')">📸 Check-in</button>
+        <button class="chip ${st.triageFilter==='video'?'act':''}" onclick="HB.tFilt('video')">🎥 Video</button>
+        <button class="chip ${st.triageFilter==='pkg'?'act':''}" onclick="HB.tFilt('pkg')">⏳ Paket &lt;5g</button>
+      </div>
+      ${fal.length===0?`<div style="font-size:11.5px;color:var(--grn)">✅ Acil aksiyon bekleyen kayıt yok.</div>`:fal.map(x=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 9px;background:var(--c2);border-radius:9px;margin-top:4px"><span style="font-size:12px"><strong>${x.n}:</strong> ${x.tx}</span><button class="btn bred bxs" onclick="HB.jump('${x.id}','${x.tab}')">İncele →</button></div>`).join('')}
+    </div>
+    <div class="card">
+      <div class="ch"><div class="ct">🗂️ Kişisel Dosya • ${a.name}</div><div style="display:flex;gap:4px"><button class="btn bdrk bxs" onclick="HB.dosModal()">✎ Düzenle</button><button class="btn bdrk bxs" onclick="HB.arcAth('${a.id}')">📦 Arşivle</button><button class="btn bdrk bxs" style="color:#FCA5A5" onclick="HB.delAth('${a.id}')">🗑️</button></div></div>
+      <div class="g3" style="margin-bottom:7px"><div class="st"><div class="sv">${a.age} / ${a.height}</div><div class="sl">Yaş / Boy</div></div><div class="st"><div class="sv">${a.weight} kg</div><div class="sl">Hedef: ${a.targetWeight}kg</div></div><div class="st"><div class="sv">${a.daysPerWeek} Gün</div><div class="sl">${a.goal.split(' ')[0]}</div></div></div>
+      <div style="font-size:11.5px;color:var(--mut)">🏥 Hassasiyet: <strong style="color:#FCA5A5">${a.injury}</strong></div>
+      <div style="font-size:11.5px;color:#D4D4D8;margin-top:4px;background:var(--c2);padding:7px;border-radius:8px">📝 ${a.coachClinicNote}</div>
+    </div>
+    <div class="card" style="padding:10px 13px">
+      <div style="display:flex;justify-content:space-between;align-items:center" onclick="HB.togVol()"><div class="ct">📊 Haftalık Hacim (Set) & Uyum Özeti</div><span class="bdg bm">${st.showVolumePanel?'Gizle ▲':'Aç ▼'}</span></div>
+      ${st.showVolumePanel?`<div style="margin-top:9px"><div class="g3" style="margin-bottom:9px"><div class="st"><div class="sv" style="color:var(--grn)">%${comp.tot}</div><div class="sl">Uyum</div></div><div class="st"><div class="sv">%${comp.sp}</div><div class="sl">Set</div></div><div class="st"><div class="sv">%${comp.stp}</div><div class="sl">Adım</div></div></div>${vol.list.map(v=>`<div style="margin-bottom:6px"><div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:2px"><strong>${v.m} (${v.s} Set)</strong><span class="bdg ${v.c}">${v.st}</span></div><div class="ptr"><div class="pfl ${v.b}" style="width:${Math.min(100,Math.round((v.s/20)*100))}%"></div></div></div>`).join('')}</div>`:''}
+    </div>`;
+
+    let tb='';
+    if(st.coachTab==='prog'){
+      const bd=a.program[st.builderDay]||{isOff:false,title:'',ex:[]};
+      tb=`<div class="card" style="border-color:rgba(239,68,68,.5)">
+        <div class="ch"><div class="ct">✍️ Program Yaz & Öğrenciye Gönder</div><span class="bdg br">${a.name}</span></div>
+        <div style="background:#0D0D11;border:1px solid var(--bd);border-radius:11px;padding:8px;margin-bottom:9px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;flex-wrap:wrap;gap:4px">
+            <span style="font-size:10.5px;font-weight:800;color:#FCA5A5">📊 CANLI HACİM & SPLİT DENGESİ</span>
+            <span class="bdg bm">🏋️ ${vol.act} İdman / ${vol.off} Off • ${vol.tot} Set</span>
+          </div>
+          <div class="scr">${vol.list.map(v=>`<span class="bdg ${v.c}" style="font-size:10px">${v.m}: <strong>${v.s}</strong></span>`).join('')}</div>
+        </div>
+        <div class="g2" style="margin-bottom:7px"><div><span class="lbl">Program Adı</span><input value="${a.programMeta.name}" onchange="HB.pMeta('name',this.value)"/></div><div><span class="lbl">Süre (Hafta)</span><input type="number" value="${a.programMeta.weeks}" onchange="HB.pMeta('weeks',this.value)"/></div></div>
+        <div style="margin-bottom:9px"><span class="lbl">Sabit Koç Odak Notu</span><input value="${a.pinnedNote}" onchange="HB.pNote(this.value)"/></div>
+        <div style="background:var(--c2);border:1px solid var(--bd);border-radius:10px;padding:8px;margin-bottom:9px">
+          <div style="font-size:10.5px;font-weight:800;color:var(--mut);margin-bottom:5px">⚡ HAZIR SPLİT & DANIŞANDAN KLONLA</div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px"><button class="btn bdrk bxs" onclick="HB.tpl('PPL')">5 Gün PPL/UL</button><button class="btn bdrk bxs" onclick="HB.tpl('UL4')">4 Gün Upper/Lower</button><button class="btn bdrk bxs" onclick="HB.tpl('FB3')">3 Gün Full Body</button></div>
+          ${oth.length?`<div style="display:flex;gap:5px"><select id="cln-src" style="flex:1"><option value="">📋 Danışandan Program Kopyala...</option>${oth.map(o=>`<option value="${o.id}">${o.name} (${o.programMeta.name})</option>`).join('')}</select><button class="btn bred bxs" onclick="HB.clnAth()">Kopyala</button></div>`:''}
+        </div>
+        <div style="background:var(--c2);border:1px solid var(--bd);border-radius:10px;padding:8px;margin-bottom:9px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px"><span style="font-size:10.5px;font-weight:800;color:var(--mut)">🚀 PROGRESYON & DELOAD</span>${st.programBackup?`<button class="btn bgrn bxs" onclick="HB.undoP()">↩️ Geri Al (Undo)</button>`:''}</div>
+          <div class="g3"><button class="btn bdrk bxs" onclick="HB.progAuto('overload')">📈 +2.5 kg Overload</button><button class="btn bdrk bxs" onclick="HB.progAuto('repUp')">🔁 +1 Tekrar Hedefi</button><button class="btn bdrk bxs" style="color:#FCD34D" onclick="HB.progAuto('deload')">🧘 Deload Uygula</button></div>
+        </div>
+        <div class="days" style="margin-bottom:8px">${DAYS.map(d=>`<button class="dp ${st.builderDay===d?'act':''} ${a.program[d]?.isOff?'off':''}" onclick="HB.bDay('${d}')">${d}</button>`).join('')}</div>
+        <div style="display:flex;gap:6px;margin-bottom:8px"><input value="${bd.title}" onchange="HB.bTitle(this.value)" style="flex:1"/><button class="btn bdrk bxs" onclick="HB.bOff()">${bd.isOff?'🏋️ İdman Yap':'🛌 Off-Day'}</button><button class="btn bdrk bxs" onclick="HB.cloneDayModal()">📑 Günü Kopyala</button></div>
+        ${bd.isOff?`<div style="text-align:center;padding:16px;background:var(--c2);border-radius:10px;font-size:12px;color:var(--mut);margin-bottom:9px">🛌 ${DFULL[st.builderDay]} dinlenme günü.</div>`:`
+          <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:9px">
+            ${(bd.ex||[]).map((x,xi)=>{
+              const ef=x.sets.filter(s=>s.type!=='W'),rf=ef[0]||x.sets[0]||{kg:0,reps:'10',rir:2,rest:120},exp=st.expandedExId===x.id,cp=st.copyPopoverExId===x.id;
+              return `<div style="background:var(--c2);border:1px solid var(--bd);border-radius:11px;padding:9px">
+                <div style="display:flex;gap:4px;align-items:center;margin-bottom:6px">
+                  <input value="${x.name}" onchange="HB.exF(${xi},'name',this.value)" style="font-weight:800;flex:1"/>
+                  <select onchange="HB.exF(${xi},'muscle',this.value)" style="width:90px">${MUSCLES.map(m=>`<option value="${m}" ${x.muscle===m?'selected':''}>${m}</option>`).join('')}</select>
+                  <button class="btn bdrk bxs" style="${cp?'border-color:var(--red);color:#FCA5A5':''}" onclick="HB.togCp('${x.id}')">📋</button>
+                  <button class="btn bdrk bxs" onclick="HB.mvEx(${xi},-1)">↑</button>
+                  <button class="btn bdrk bxs" onclick="HB.mvEx(${xi},1)">↓</button>
+                  <button class="btn bdrk bxs" style="color:#FCA5A5" onclick="HB.rmEx(${xi})">✕</button>
+                </div>
+                ${cp?`<div style="background:#0B0B0F;border:1px solid rgba(239,68,68,.45);border-radius:8px;padding:6px;margin-bottom:6px"><div style="font-size:10px;font-weight:800;color:#FCA5A5;margin-bottom:4px">📋 Güne Kopyala (+Gün) / Taşı (↪Gün)</div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px">${DAYS.map(td=>`<div style="display:flex;flex-direction:column;gap:2px"><button class="btn bdrk bxs" style="padding:3px 1px;font-size:10px" onclick="HB.cpEx(${xi},'${td}',false)">+${td}</button>${td!==st.builderDay?`<button class="btn bred bxs" style="padding:2px 1px;font-size:9px" onclick="HB.cpEx(${xi},'${td}',true)">↪${td}</button>`:''}</div>`).join('')}</div></div>`:''}
+                <div class="g4" style="margin-bottom:6px">
+                  <div><span class="lbl">Set</span><input type="number" value="${ef.length}" onchange="HB.exSetC(${xi},this.value)"/></div>
+                  <div><span class="lbl">Tekrar</span><input type="text" value="${rf.reps}" onchange="HB.exBulk(${xi},'reps',this.value)"/></div>
+                  <div><span class="lbl">Kg</span><input type="number" step="0.5" value="${rf.kg}" onchange="HB.exBulk(${xi},'kg',this.value)"/></div>
+                  <div><span class="lbl">RIR</span><input type="number" value="${rf.rir}" onchange="HB.exBulk(${xi},'rir',this.value)"/></div>
+                </div>
+                <div class="g2" style="margin-bottom:6px">
+                  <div><span class="lbl">Eklem Etiketi</span><select onchange="HB.exF(${xi},'jointTag',this.value)">${JTAGS.map(j=>`<option value="${j}" ${(x.jointTag||'Genel')===j?'selected':''}>${j}</option>`).join('')}</select></div>
+                  <div><span class="lbl">Alternatif</span><input value="${x.alt||''}" onchange="HB.exF(${xi},'alt',this.value)"/></div>
+                </div>
+                <div style="margin-bottom:6px"><span class="lbl">Biyomekanik İpucu (Cue)</span><input value="${x.cue||''}" onchange="HB.exF(${xi},'cue',this.value)"/></div>
+                <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:10.5px;color:var(--mut)">${x.sets.map(s=>s.type).join('•')}</span><button class="btn bdrk bxs" onclick="HB.togExp('${x.id}')">${exp?'▲ Setleri Gizle':'⚙️ Set Detayları'}</button></div>
+                ${exp?`<div style="margin-top:7px;padding-top:7px;border-top:1px solid var(--bd)">
+                  <div style="display:grid;grid-template-columns:34px 1fr 1fr 46px 52px 26px;gap:4px;font-size:9.5px;color:var(--sub);font-weight:700;margin-bottom:3px"><div>TİP</div><div>KG</div><div>TEKRAR</div><div>RIR</div><div>DİNL.</div><div></div></div>
+                  ${x.sets.map((s,si)=>`<div style="display:grid;grid-template-columns:34px 1fr 1fr 46px 52px 26px;gap:4px;align-items:center;margin-bottom:4px">
+                  <button class="stb st-${s.type}" style="height:28px;font-size:11px" onclick="HB.cCyc(${xi},${si})">${s.type}</button>
+                  <input type="number" step="0.5" value="${s.kg}" style="padding:5px" onchange="HB.cSet(${xi},${si},'kg',this.value)"/>
+                  <input type="text" value="${s.reps}" style="padding:5px" onchange="HB.cSet(${xi},${si},'reps',this.value)"/>
+                  <input type="number" value="${s.rir}" style="padding:5px" onchange="HB.cSet(${xi},${si},'rir',this.value)"/>
+                  <input type="number" step="15" value="${s.rest}" style="padding:5px" onchange="HB.cSet(${xi},${si},'rest',this.value)"/>
+                  <button style="color:#FCA5A5;font-weight:800" onclick="HB.cRmSet(${xi},${si})">✕</button>
+                </div>`).join('')}<button class="btn bdrk bxs wf" onclick="HB.cAddSet(${xi})">+ Set Ekle</button></div>`:''}
+              </div>`;
+            }).join('')}
+          </div>
+          <div style="background:#0D0D11;border:1px dashed var(--bd);border-radius:10px;padding:8px;margin-bottom:9px">
+            <div style="font-size:10.5px;font-weight:800;color:#FCA5A5;margin-bottom:5px">+ HIZLI HAREKET EKLE (${DFULL[st.builderDay].toUpperCase()})</div>
+            <div style="display:grid;grid-template-columns:1fr 90px;gap:5px;margin-bottom:5px"><input id="q-nm" placeholder="Hareket adı..."/><select id="q-ms">${MUSCLES.map(m=>`<option value="${m}">${m}</option>`).join('')}</select></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 62px;gap:5px"><input id="q-st" type="number" value="3"/><input id="q-rp" type="text" value="8-10"/><input id="q-kg" type="number" step="0.5" value="25"/><input id="q-ri" type="number" value="2"/><button class="btn bred bxs" onclick="HB.qAdd()">+ Ekle</button></div>
+          </div>
+        `}
+        <button class="btn bred wf" style="padding:11px;font-size:13px" onclick="HB.pubProg()">🚀 Programı Öğrenciye Yayınla & Gönder</button>
+        ${st.lastDispatchInfo&&st.lastDispatchInfo.athId===a.id?`<div style="margin-top:8px;background:#0B1F17;border:1px solid var(--grn);border-radius:10px;padding:9px"><div style="font-size:12px;font-weight:800;color:#6EE7B7">✅ ${a.name} için program canlı yayınlandı ve panoya kopyalandı!</div><div style="display:flex;gap:6px;margin-top:7px"><button class="btn bgrn bsm" style="flex:1" onclick="HB.waProg()">📲 WhatsApp Gönder</button><button class="btn bdrk bsm" onclick="HB.cTabCoach('sync')">📲 QR Kartı Oluştur</button></div></div>`:''}
+      </div>
+      <div class="card">
+        <div class="ct" style="margin-bottom:8px">🏃 Kardiyo & Adım Hedefi</div>
+        <div class="g2" style="margin-bottom:7px"><div><span class="lbl">Tip</span><input id="ec-t" value="${a.cardio.type}"/></div><div><span class="lbl">Süre (dk)</span><input id="ec-d" type="number" value="${a.cardio.duration}"/></div></div>
+        <div class="g2" style="margin-bottom:7px"><div><span class="lbl">Nabız</span><input id="ec-h" value="${a.cardio.hr}"/></div><div><span class="lbl">Adım Hedefi</span><input id="ec-s" type="number" value="${a.stepTarget}"/></div></div>
+        <button class="btn bdrk wf" onclick="HB.saveCardio()">💾 Kaydet</button>
+      </div>`;
+    }else if(st.coachTab==='nutr'){
+      tb=`<div class="card">
+        <div class="ct" style="margin-bottom:8px">🔥 Makro Hedefleri</div>
+        <div style="font-size:10.5px;font-weight:800;color:#FCA5A5;margin-bottom:4px">İDMAN GÜNÜ</div>
+        <div class="g4" style="margin-bottom:8px"><div><span class="lbl">Kcal</span><input id="mt-k" type="number" value="${a.macros.train.kcal}"/></div><div><span class="lbl">Prot</span><input id="mt-p" type="number" value="${a.macros.train.p}"/></div><div><span class="lbl">Karb</span><input id="mt-c" type="number" value="${a.macros.train.c}"/></div><div><span class="lbl">Yağ</span><input id="mt-f" type="number" value="${a.macros.train.f}"/></div></div>
+        <div style="font-size:10.5px;font-weight:800;color:#FCD34D;margin-bottom:4px">OFF-DAY</div>
+        <div class="g4" style="margin-bottom:8px"><div><span class="lbl">Kcal</span><input id="mo-k" type="number" value="${a.macros.off.kcal}"/></div><div><span class="lbl">Prot</span><input id="mo-p" type="number" value="${a.macros.off.p}"/></div><div><span class="lbl">Karb</span><input id="mo-c" type="number" value="${a.macros.off.c}"/></div><div><span class="lbl">Yağ</span><input id="mo-f" type="number" value="${a.macros.off.f}"/></div></div>
+        <button class="btn bred wf" onclick="HB.saveMac()">💾 Makroları Güncelle</button>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ct">🍽️ Öğün Editörü</div><button class="btn bdrk bxs" onclick="HB.addMeal()">+ Öğün</button></div>
+        ${(a.meals||[]).map((ml,mi)=>`<div style="background:var(--c2);border:1px solid var(--bd);border-radius:10px;padding:9px;margin-bottom:7px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px"><strong style="font-size:12.5px">${ml.title}</strong><div style="display:flex;gap:4px"><button class="btn bdrk bxs" onclick="HB.foodModal(${mi})">+ Besin</button><button class="btn bdrk bxs" style="color:#FCA5A5" onclick="HB.rmMeal(${mi})">✕</button></div></div>${ml.items.map((it,ii)=>`<div style="display:flex;justify-content:space-between;font-size:11.5px;padding:3px 0;border-bottom:1px solid #22222A"><span>${it.name} (${it.gram}g) — ${it.p}P/${it.c}K/${it.f}Y</span><button style="color:#FCA5A5" onclick="HB.rmFood(${mi},${ii})">Sil</button></div>`).join('')}</div>`).join('')}
+      </div>`;
+    }else if(st.coachTab==='check'){
+      const wd=(a.weight-a.prevWeight).toFixed(1),wsd=(a.waist-a.prevWaist).toFixed(1);
+      tb=`<div class="card">
+        <div class="ch"><div class="ct">⚖️ Check-in & Karar Merkezi</div><span class="bdg ${a.checkinPending?'ba':'bg'}">${a.checkinPending?'İnceleme Bekliyor':'Güncel'}</span></div>
+        <div class="g2" style="margin-bottom:9px">
+          <div class="st"><div class="sv">${a.weight} kg <span style="font-size:11px;color:${wd<=0?'var(--grn)':'#FCA5A5'}">(${wd>0?'+':''}${wd})</span></div><div class="sl">Önceki: ${a.prevWeight}kg</div></div>
+          <div class="st"><div class="sv">${a.waist} cm <span style="font-size:11px;color:${wsd<=0?'var(--grn)':'#FCA5A5'}">(${wsd>0?'+':''}${wsd})</span></div><div class="sl">Önceki: ${a.prevWaist}cm</div></div>
+        </div>
+        <button class="btn bdrk wf" style="margin-bottom:9px" onclick="HB.physiquePNG()">📸 Before / After Dönüşüm Kartı PNG</button>
+        <div class="g2" style="margin-bottom:9px">
+          <button class="btn bdrk bsm" onclick="HB.ciAct('carbPlus')">+25g Karb Ekle</button>
+          <button class="btn bdrk bsm" onclick="HB.ciAct('carbMinus')">-20g Karb Düş</button>
+          <button class="btn bdrk bsm" onclick="HB.ciAct('cardioPlus')">+15 dk Kardiyo</button>
+          <button class="btn bdrk bsm" onclick="HB.ciAct('deload')">Deload Uygula</button>
+        </div>
+        ${a.videoPending||a.hudReport?`<div style="padding:9px;background:var(--asoft);border:1px solid rgba(245,158,11,.45);border-radius:10px;margin-bottom:8px;font-size:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:5px;margin-bottom:4px"><strong>🎥 Biyomekanik HUD Raporu</strong><div style="display:flex;gap:4px"><button class="btn bdrk bxs" style="border-color:var(--red);color:#FCA5A5" onclick="HB.openHud('${(a.hudReport?.exercise||'Form').replace(/'/g,'')}')">📐 HUD İncele</button>${a.videoPending?`<button class="btn bgrn bxs" onclick="HB.vidOk()">İncelendi ✓</button>`:''}</div></div>
+          ${a.hudReport?`<div style="font-size:11.5px;color:#E4E4E7">📐 <strong>${a.hudReport.exercise}</strong>: <span style="color:#6EE7B7;font-weight:800">${a.hudReport.angle}°</span> • ${a.hudReport.tempo}</div>`:''}
+        </div>`:''}
+        ${(a.decisions||[]).map(dc=>`<div style="font-size:11.5px;padding:5px 0;border-bottom:1px solid #1E1E24"><strong>${dc.date}</strong> • <span style="color:var(--grn)">${dc.action}</span> — ${dc.note}</div>`).join('')}
+      </div>`;
+    }else if(st.coachTab==='sync'){
+      const payload=buildSyncPayload(a);
+      tb=`<div class="card" style="border-color:rgba(239,68,68,.5)">
+        <div class="ch"><div class="ct">📲 Canlı QR Kod Eşleşmesi & Tek Dokunuş Senkron</div><span class="bdg br">${a.name}</span></div>
+        <div style="font-size:12px;color:var(--mut);margin-bottom:9px">Bu sporcuya özel üretilen <strong>HANBAY QR Kartını</strong> indirip WhatsApp'tan gönderebilir veya öğrencinin telefon kamerasıyla doğrudan ekrandan okutabilirsin.</div>
+        <div class="qr-wrap" style="margin-bottom:9px">
+          <div class="qr-frame"><canvas id="coach-qr-canvas" width="210" height="210"></canvas></div>
+          <div style="font-size:12px;font-weight:800;margin-top:8px">${a.name} • ${a.programMeta.name}</div>
+          <div style="font-size:11px;color:var(--mut)">${a.macros.train.kcal} kcal (${a.macros.train.p}P/${a.macros.train.c}K/${a.macros.train.f}Y) • ${DAYS.filter(d=>!a.program[d]?.isOff).length} İdman Günü</div>
+        </div>
+        <div class="g2" style="margin-bottom:7px">
+          <button class="btn bred bsm" onclick="HB.dlQrCard()">📥 QR Kartı PNG İndir</button>
+          <button class="btn bgrn bsm" onclick="HB.waProg()">📲 WhatsApp Gönder</button>
+        </div>
+        <div class="g2">
+          <button class="btn bdrk bsm" onclick="HB.cpSync()">🔑 Senkron Kodu Kopyala</button>
+          <button class="btn bdrk bsm" onclick="HB.openQrScanner()">📷 QR Okut / Test Et</button>
+        </div>
+        <div style="margin-top:8px"><span class="lbl">Anlık Eşleşme Kodu (HANBAY38)</span><input readonly value="${payload}" onclick="this.select()"/></div>
+      </div>
+      <div class="card">
+        <div class="ct" style="margin-bottom:8px">💾 Güvenli Tam Yedek (.JSON)</div>
+        <button class="btn bred wf" style="margin-bottom:7px" onclick="HB.dlJSON()">💾 Tam Yedek İndir (.JSON)</button>
+        <label class="btn bdrk wf" style="text-align:center">📂 Yedek Dosyasından Geri Yükle (.JSON) <input type="file" accept=".json,application/json" style="display:none" onchange="HB.upJSON(this)"/></label>
+      </div>`;
+    }else if(st.coachTab==='fin'){
+      const col=act.reduce((s,x)=>s+(x.feePaid||0),0),pen=act.reduce((s,x)=>s+Math.max(0,(x.feeTotal||0)-(x.feePaid||0)),0),exp=act.filter(x=>x.packageDaysLeft<5).length;
+      tb=`<div class="card">
+        <div class="ct" style="margin-bottom:8px">💰 Portföy Finans & Paket Özeti</div>
+        <div class="g3" style="margin-bottom:9px"><div class="st"><div class="sv" style="color:var(--grn)">${col.toLocaleString('tr-TR')}₺</div><div class="sl">Tahsil</div></div><div class="st"><div class="sv" style="color:var(--amb)">${pen.toLocaleString('tr-TR')}₺</div><div class="sl">Kalan</div></div><div class="st"><div class="sv" style="color:var(--red)">${exp}</div><div class="sl">&lt;5 Gün</div></div></div>
+        ${act.map(x=>{const r=Math.max(0,(x.feeTotal||0)-(x.feePaid||0));return`<div style="background:var(--c2);border:1px solid var(--bd);border-radius:11px;padding:9px;margin-bottom:7px"><div style="display:flex;justify-content:space-between;align-items:center"><strong>${x.name}</strong><span class="bdg ${x.packageDaysLeft<5?'br':'bg'}">${x.packageDaysLeft} gün</span></div><div style="font-size:11.5px;color:var(--mut);margin:4px 0">Toplam: ${x.feeTotal}₺ • Ödenen: ${x.feePaid}₺ • Kalan: <strong style="color:${r>0?'var(--amb)':'var(--grn)'}">${r}₺</strong></div><div style="display:flex;gap:5px;flex-wrap:wrap"><button class="btn bdrk bxs" onclick="HB.extPkg('${x.id}',28)">+4 Hafta</button>${r>0?`<button class="btn bgrn bxs" onclick="HB.colBal('${x.id}')">Tahsil Et</button>`:''}<button class="btn bdrk bxs" onclick="HB.waRen('${x.id}')">📲 Yenileme WA</button></div></div>`;}).join('')}
+      </div>`;
+    }
+
+    const coachDock=renderPillDock([
+      {k:'prog',l:'Program',svg:NAV_ICONS.prog,dot:a.readiness.joint!=='Yok'},
+      {k:'nutr',l:'Beslenme',svg:NAV_ICONS.nutr,dot:false},
+      {k:'check',l:'Check-in',svg:NAV_ICONS.check,dot:Boolean(a.checkinPending||a.videoPending)},
+      {k:'sync',l:'Senkron',svg:NAV_ICONS.sync,dot:false},
+      {k:'fin',l:'Finans',svg:NAV_ICONS.fin,dot:a.packageDaysLeft<5}
+    ],st.coachTab,'HB.cTabCoach');
+    return `<div class="cnt">${top}${tb}</div>${coachDock}`;
+  }
+
+  function render(){
+    const a=ath(),root=document.getElementById('root');if(!root)return;
+    root.innerHTML=`<div class="app">${renderTop()}${st.mode==='client'?renderClient(a):renderCoach(a)}</div>${hud.open?renderHudModal():(qrScan.open?renderQrScannerModal():modal)}`;
+    if(st.mode==='coach'&&st.coachTab==='sync'){
+      const qcv=document.getElementById('coach-qr-canvas');
+      if(qcv)drawQrToCanvas(qcv,buildSyncPayload(a),210);
+    }
+    if(hud.open){bindHudDrag();if(hud.src==='sim')startHudSim();}
+  }
+
+  window.HB={
+    mode(m){haptic();st.mode=m;save();render();},
+    cTab(t){haptic();st.clientTab=t;save();render();},
+    cTabCoach(t){haptic();st.coachTab=t;save();render();},
+    day(d){st.selectedDay=d;save();render();},
+    selAth(id){st.activeAthleteId=id;save();render();},
+    tFilt(f){st.triageFilter=f;render();},
+    togVol(){st.showVolumePanel=!st.showVolumePanel;render();},
+    togArc(){st.showArchiveDrawer=!st.showArchiveDrawer;render();},
+    jump(id,tab){st.activeAthleteId=id;st.coachTab=tab;save();render();},
+    dismissBanner(){const a=ath();a.programMeta.publishedBanner=false;st.clientTab='work';save();render();},
+
+    water(m){const a=ath();a.waterMl=Math.max(0,a.waterMl+m);save();render();},
+    steps(s){const a=ath();a.steps=Math.max(0,a.steps+s);save();render();},
+    manualM(t){const a=ath(),v=prompt(t==='water'?'Su (ml):':'Adım:',t==='water'?a.waterMl:a.steps);if(v!==null&&!isNaN(Number(v))){if(t==='water')a.waterMl=Math.max(0,Math.round(Number(v)));else a.steps=Math.max(0,Math.round(Number(v)));save();render();}},
+    karnePNG(){exportKarnePNG(ath());},
+    physiquePNG(){exportPhysiquePNG(ath());},
+
+    joint(j){const a=ath();a.readiness.joint=j;save();render();},
+    swapAlt(id){const a=ath(),x=(a.program[st.selectedDay]?.ex||[]).find(e=>e.id===id);if(!x||!x.alt)return;const o=x.name;x.name=x.alt;x.alt=o;x.jointTag=a.readiness.joint+' Dostu';save();render();toast('🔄 Alternatife geçildi: '+x.name);},
+    rest(s){startRest(s);},
+    cycSet(id,si){const o=['W','N','T','B','D'],a=ath(),x=(a.program[st.selectedDay]?.ex||[]).find(e=>e.id===id);if(!x)return;x.sets[si].type=o[(o.indexOf(x.sets[si].type)+1)%o.length];save();render();},
+    updSet(id,si,f,v){const a=ath(),x=(a.program[st.selectedDay]?.ex||[]).find(e=>e.id===id);if(!x)return;x.sets[si][f]=f==='kg'?(Number(v)||0):v;save();},
+    togSet(id,si){const a=ath(),x=(a.program[st.selectedDay]?.ex||[]).find(e=>e.id===id);if(!x)return;const w=evalPR(x).pr;x.sets[si].done=!x.sets[si].done;if(x.sets[si].done){const n=evalPR(x).pr;if(!w&&n){beep('bell');toast('🏆 YENİ REKOR! '+x.name);}else beep('high');startRest(x.sets[si].rest||90);}save();render();},
+    togSup(i){const a=ath();a.supplements[i].done=!a.supplements[i].done;save();render();},
+    histModal(id){
+      const a=ath(),x=(a.program[st.selectedDay]?.ex||[]).find(e=>e.id===id);if(!x)return;
+      const p=prevBench(x),ts=x.sets.reduce((b,s)=>(Number(s.kg)||0)>(Number(b.kg)||0)?s:b,x.sets[0]||{kg:0,reps:'10'}),e1=Math.round((Number(ts.kg)||0)*(1+pRep(ts.reps)/30));
+      modal=`<div class="mbk" onclick="if(event.target===this)HB.clsM()"><div class="mbox"><div class="ch"><div class="ct">📈 ${x.name} • Geçmiş</div><button class="btn bdrk bxs" onclick="HB.clsM()">✕</button></div><div class="g2" style="margin-bottom:9px"><div class="st"><div class="sv" style="color:var(--red)">${ts.kg}kg x ${ts.reps}</div><div class="sl">Top Set</div></div><div class="st"><div class="sv" style="color:var(--grn)">${e1} kg</div><div class="sl">e1RM (Önceki: ${p.pe}kg)</div></div></div><button class="btn bred wf" onclick="HB.clsM()">Kapat</button></div></div>`;render();
+    },
+    subCheckin(){const a=ath(),w=Number(document.getElementById('ci-w').value),ws=Number(document.getElementById('ci-ws').value);if(w>0){a.prevWeight=a.weight;a.weight=w;}if(ws>0){a.prevWaist=a.waist;a.waist=ws;}a.checkinPending=true;save();render();toast('📤 Check-in koça gönderildi!');},
+    upBA(s,inp){const f=inp.files&&inp.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{const a=ath();a.ba[s]=e.target.result;save();render();toast('📸 Fotoğraf yüklendi!');};r.readAsDataURL(f);},
+
+    // --- QR Sync Controls ---
+    dlQrCard(){exportQrCardPNG(ath());},
+    cpSync(){const p=buildSyncPayload(ath());if(navigator.clipboard)navigator.clipboard.writeText(p).catch(()=>{});toast('🔑 HANBAY38 Senkron Kodu panoya kopyalandı!');},
+    openQrScanner(){qrScan.open=true;qrScan.status='Kamera başlatılabilir veya QR PNG görseli seçilebilir.';render();},
+    closeQrModal(){stopQrScan();qrScan.open=false;render();},
+    async startQrCamera(){
+      stopQrScan();
+      if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){qrScan.status='Tarayıcı kamerayı desteklemiyor; QR görseli yükleyin.';render();return;}
+      try{
+        const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});
+        qrScan.stream=s;qrScan.status='QR kod kare içine hizalanıyor...';render();
+        setTimeout(()=>{
+          const v=document.getElementById('qr-cam-el');if(v)v.srcObject=s;
+          if('BarcodeDetector' in window){
+            const det=new window.BarcodeDetector({formats:['qr_code']});
+            qrScan.timer=setInterval(async()=>{
+              if(!qrScan.open||!v||v.readyState<2)return;
+              try{
+                const codes=await det.detect(v);
+                if(codes&&codes.length&&codes[0].rawValue){applyDecodedSync(parseSyncPayload(codes[0].rawValue));}
+              }catch(e){}
+            },450);
+          }else{
+            qrScan.status='Canlı kamera açık • Otomatik okuyucu yoksa QR görselini seçin veya kodu yapıştırın.';
+            const lbl=document.getElementById('qr-stat-lbl');if(lbl)lbl.textContent=qrScan.status;
+          }
+        },60);
+      }catch(e){qrScan.status='Kamera izni verilmedi; QR görseli yükleyin veya kodu yapıştırın.';render();}
+    },
+    async decodeQrFromFile(inp){
+      const f=inp.files&&inp.files[0];if(!f)return;
+      if('BarcodeDetector' in window){
+        try{
+          const bmp=await createImageBitmap(f);
+          const det=new window.BarcodeDetector({formats:['qr_code']});
+          const codes=await det.detect(bmp);
+          if(codes&&codes.length&&codes[0].rawValue){applyDecodedSync(parseSyncPayload(codes[0].rawValue));return;}
+        }catch(e){}
+      }
+      toast('ℹ️ Görseldeki HANBAY38 kodunu aşağıdaki metin kutusuna yapıştırarak da yükleyebilirsiniz.');
+    },
+    applyManualQrCode(){
+      try{applyDecodedSync(parseSyncPayload(document.getElementById('qr-manual-txt').value));}
+      catch(e){toast('⚠️ Geçersiz HANBAY38 senkron kodu.');}
+    },
+
+    // --- Coach Program Controls ---
+    bDay(d){st.builderDay=d;st.copyPopoverExId=null;render();},
+    togExp(id){st.expandedExId=st.expandedExId===id?null:id;render();},
+    togCp(id){st.copyPopoverExId=st.copyPopoverExId===id?null:id;render();},
+    cloneDayModal(){
+      modal=`<div class="mbk" onclick="if(event.target===this)HB.clsM()"><div class="mbox"><div class="ch"><div class="ct">📑 ${DFULL[st.builderDay]} Gününü Kopyala</div><button class="btn bdrk bxs" onclick="HB.clsM()">✕</button></div><div style="font-size:12px;color:var(--mut);margin-bottom:8px">Hedef günü seçin:</div><div class="days">${DAYS.map(d=>`<button class="dp" onclick="HB.doCloneDay('${d}')">${d}</button>`).join('')}</div></div></div>`;render();
+    },
+    doCloneDay(td){
+      const a=ath();a.program[td]=JSON.parse(JSON.stringify(a.program[st.builderDay]));
+      save();this.clsM();toast(`📑 ${DFULL[st.builderDay]} → ${DFULL[td]} kopyalandı!`);
+    },
+    cpEx(xi,td,mv){
+      const a=ath(),sl=a.program[st.builderDay].ex,it=sl[xi];if(!it)return;
+      const cl=JSON.parse(JSON.stringify(it));cl.id='ex_'+Date.now()+'_'+Math.floor(Math.random()*999);
+      a.program[td].isOff=false;if(!a.program[td].ex)a.program[td].ex=[];a.program[td].ex.push(cl);
+      if(mv&&td!==st.builderDay)sl.splice(xi,1);
+      st.copyPopoverExId=null;save();render();toast(mv?`↪️ ${DFULL[td]} gününe taşındı!`:`📋 ${DFULL[td]} gününe kopyalandı!`);
+    },
+    pMeta(f,v){const a=ath();a.programMeta[f]=f==='weeks'?(Number(v)||6):v;save();},
+    pNote(v){const a=ath();a.pinnedNote=v;save();},
+    tpl(t){const a=ath();st.programBackup=JSON.stringify(a.program);a.program=mkSplit(t);save();render();toast('⚡ Şablon yüklendi!');},
+    clnAth(){const id=document.getElementById('cln-src')?.value;if(!id)return;const s=st.athletes.find(x=>x.id===id),a=ath();if(!s||!a)return;st.programBackup=JSON.stringify(a.program);a.program=JSON.parse(JSON.stringify(s.program));save();render();toast(`📋 ${s.name} programı klonlandı!`);},
+    progAuto(m){
+      const a=ath();st.programBackup=JSON.stringify(a.program);
+      DAYS.forEach(d=>{const day=a.program[d];if(!day||day.isOff)return;(day.ex||[]).forEach(x=>{
+        if(m==='overload')x.sets.forEach(s=>{if(s.type!=='W')s.kg=Math.round(((Number(s.kg)||0)+2.5)*10)/10;});
+        else if(m==='repUp')x.sets.forEach(s=>{if(s.type==='W')return;const r=String(s.reps||'10');if(r.includes('-')){const[l,h]=r.split('-').map(n=>Number(n)||10);s.reps=`${l+1}-${h+1}`;}else s.reps=String((Number(r)||10)+1);});
+        else if(m==='deload'){const w=x.sets.filter(s=>s.type!=='W');if(w.length>2){const idx=x.sets.map(s=>s.type!=='W').lastIndexOf(true);if(idx>=0)x.sets.splice(idx,1);}x.sets.forEach(s=>{if(s.type!=='W')s.rir=Math.max(3,Number(s.rir)||3);});}
+      });});
+      if(m==='deload')a.pinnedNote='DELOAD HAFTASI: 1 çalışma seti düşürüldü, RIR 3-4 toparlanma bandında.';
+      save();render();toast(m==='overload'?'📈 +2.5 kg uygulandı!':(m==='repUp'?'🔁 +1 tekrar uygulandı!':'🧘 Deload uygulandı!'));
+    },
+    undoP(){if(!st.programBackup)return;const a=ath();a.program=JSON.parse(st.programBackup);st.programBackup=null;save();render();toast('↩️ Geri alındı!');},
+    bOff(){const a=ath(),d=a.program[st.builderDay];d.isOff=!d.isOff;d.title=d.isOff?'Aktif Dinlenme & Kardiyo':'Yeni İdman Günü';save();render();},
+    bTitle(v){ath().program[st.builderDay].title=v;save();},
+    exF(xi,f,v){ath().program[st.builderDay].ex[xi][f]=v;save();if(f==='muscle')render();},
+    exSetC(xi,c){const x=ath().program[st.builderDay].ex[xi],t=Math.max(1,Math.min(8,Number(c)||1)),w=x.sets.filter(s=>s.type==='W'),wk=x.sets.filter(s=>s.type!=='W'),rf=wk[wk.length-1]||{type:'N',kg:20,reps:'10',rir:2,rest:120,done:false};while(wk.length<t)wk.push(Object.assign({},rf,{type:'N',done:false}));while(wk.length>t)wk.pop();x.sets=w.concat(wk);save();render();},
+    exBulk(xi,f,v){ath().program[st.builderDay].ex[xi].sets.forEach(s=>{if(s.type!=='W')s[f]=f==='reps'?v:(Number(v)||0);});save();render();},
+    cCyc(xi,si){const o=['W','N','T','B','D'],s=ath().program[st.builderDay].ex[xi].sets[si];s.type=o[(o.indexOf(s.type)+1)%o.length];save();render();},
+    cSet(xi,si,f,v){const s=ath().program[st.builderDay].ex[xi].sets[si];s[f]=f==='reps'?v:(Number(v)||0);save();},
+    cAddSet(xi){const x=ath().program[st.builderDay].ex[xi],rf=x.sets[x.sets.length-1]||{type:'N',kg:20,reps:'10',rir:2,rest:120,done:false};x.sets.push(Object.assign({},rf,{type:'N',done:false}));save();render();},
+    cRmSet(xi,si){const x=ath().program[st.builderDay].ex[xi];if(x.sets.length>1){x.sets.splice(si,1);save();render();}},
+    mvEx(i,d){const l=ath().program[st.builderDay].ex,t=i+d;if(t>=0&&t<l.length){const tmp=l[i];l[i]=l[t];l[t]=tmp;save();render();}},
+    rmEx(i){ath().program[st.builderDay].ex.splice(i,1);save();render();},
+    qAdd(){
+      const nm=document.getElementById('q-nm')?.value.trim();if(!nm){toast('⚠️ Hareket adı yazın.');return;}
+      const ms=document.getElementById('q-ms')?.value||'Göğüs',sc=Math.max(1,Math.min(8,Number(document.getElementById('q-st')?.value)||3)),rp=document.getElementById('q-rp')?.value.trim()||'8-10',kg=Number(document.getElementById('q-kg')?.value)||0,ri=Number(document.getElementById('q-ri')?.value)||2;
+      const a=ath();a.program[st.builderDay].isOff=false;a.program[st.builderDay].ex.push({id:'ex_'+Date.now(),name:nm,muscle:ms,jointTag:'Genel',alt:'',cue:'Kontrollü negatif.',sets:Array.from({length:sc},()=>({type:'N',kg,reps:rp,rir:ri,rest:120,done:false}))});
+      save();render();toast(`✅ ${nm} eklendi!`);
+    },
+    pubProg(){
+      const a=ath();a.programMeta.updatedAt='Az önce';a.programMeta.publishedBanner=true;
+      st.lastDispatchInfo={athId:a.id,t:Date.now()};
+      const txt=progTxt(a);if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(()=>{});
+      save();render();toast(`🚀 ${a.name} için program yayınlandı ve panoya kopyalandı!`);
+    },
+    waProg(){const a=ath();window.open(`https://wa.me/${a.phone||''}?text=${encodeURIComponent(progTxt(a))}`,'_blank');},
+    saveCardio(){const a=ath();a.cardio.type=document.getElementById('ec-t').value.trim();a.cardio.duration=Number(document.getElementById('ec-d').value)||25;a.cardio.hr=document.getElementById('ec-h').value.trim();a.stepTarget=Number(document.getElementById('ec-s').value)||8000;save();render();toast('💾 Kaydedildi!');},
+
+    // --- Dossier, New Athlete, Archive, Delete ---
+    dosModal(){
+      const a=ath();
+      modal=`<div class="mbk" onclick="if(event.target===this)HB.clsM()"><div class="mbox"><div class="ch"><div class="ct">🗂️ Dosya • ${a.name}</div><button class="btn bdrk bxs" onclick="HB.clsM()">✕</button></div>
+        <div class="g3" style="margin-bottom:7px"><div><span class="lbl">Yaş</span><input id="da" type="number" value="${a.age}"/></div><div><span class="lbl">Boy</span><input id="dh" type="number" value="${a.height}"/></div><div><span class="lbl">Gün</span><input id="dd" type="number" value="${a.daysPerWeek}"/></div></div>
+        <div class="g2" style="margin-bottom:7px"><div><span class="lbl">Kilo</span><input id="dw" type="number" step="0.1" value="${a.weight}"/></div><div><span class="lbl">Hedef</span><input id="dt" type="number" step="0.1" value="${a.targetWeight}"/></div></div>
+        <div style="margin-bottom:7px"><span class="lbl">Faz</span><input id="dg" value="${a.goal}"/></div>
+        <div style="margin-bottom:7px"><span class="lbl">Hassasiyet</span><input id="di" value="${a.injury}"/></div>
+        <div style="margin-bottom:9px"><span class="lbl">Koç Notu</span><textarea id="dn" rows="2">${a.coachClinicNote}</textarea></div>
+        <button class="btn bred wf" onclick="HB.saveDos()">💾 Kaydet</button>
+      </div></div>`;render();
+    },
+    saveDos(){const a=ath();a.age=Number(document.getElementById('da').value)||a.age;a.height=Number(document.getElementById('dh').value)||a.height;a.daysPerWeek=Number(document.getElementById('dd').value)||a.daysPerWeek;a.weight=Number(document.getElementById('dw').value)||a.weight;a.targetWeight=Number(document.getElementById('dt').value)||a.targetWeight;a.goal=document.getElementById('dg').value.trim()||a.goal;a.injury=document.getElementById('di').value.trim()||'Yok';a.coachClinicNote=document.getElementById('dn').value.trim();save();this.clsM();toast('🗂️ Güncellendi!');},
+    newAthModal(){
+      modal=`<div class="mbk" onclick="if(event.target===this)HB.clsM()"><div class="mbox"><div class="ch"><div class="ct">➕ Yeni Danışan & Makro Sihirbazı</div><button class="btn bdrk bxs" onclick="HB.clsM()">✕</button></div>
+        <div class="g2" style="margin-bottom:7px"><div><span class="lbl">Ad Soyad</span><input id="nn" placeholder="Örn: Mert"/></div><div><span class="lbl">Telefon</span><input id="np" value="905"/></div></div>
+        <div class="g3" style="margin-bottom:7px"><div><span class="lbl">Yaş</span><input id="na" type="number" value="23"/></div><div><span class="lbl">Boy</span><input id="nh" type="number" value="180"/></div><div><span class="lbl">Kilo</span><input id="nw" type="number" step="0.1" value="82"/></div></div>
+        <div class="g2" style="margin-bottom:9px"><div><span class="lbl">Hedef</span><select id="ng"><option value="Definasyon">Definasyon</option><option value="Lean Bulk">Lean Bulk</option><option value="Rekompozisyon">Rekompozisyon</option></select></div><div><span class="lbl">Split</span><select id="ns"><option value="PPL">5G PPL/UL</option><option value="UL4">4G Upper/Lower</option><option value="FB3">3G Full Body</option></select></div></div>
+        <button class="btn bred wf" onclick="HB.mkAth()">🚀 Oluştur</button>
+      </div></div>`;render();
+    },
+    mkAth(){
+      const nm=document.getElementById('nn').value.trim();if(!nm){toast('⚠️ Ad girin.');return;}
+      const ag=Number(document.getElementById('na').value)||23,ht=Number(document.getElementById('nh').value)||180,wt=Number(document.getElementById('nw').value)||80,gl=document.getElementById('ng').value,sp=document.getElementById('ns').value;
+      const tdee=Math.round(((10*wt)+(6.25*ht)-(5*ag)+5)*1.55),tk=gl==='Definasyon'?tdee-450:(gl==='Lean Bulk'?tdee+300:tdee-150),p=Math.round(wt*2.1),f=Math.round(wt*.85),c=Math.max(80,Math.round((tk-(p*4+f*9))/4));
+      const na=JSON.parse(JSON.stringify(DEF.athletes[0]));na.id='ath_'+Date.now();na.name=nm;na.phone=document.getElementById('np').value.trim();na.age=ag;na.height=ht;na.startWeight=wt;na.weight=wt;na.prevWeight=wt;na.targetWeight=gl==='Definasyon'?wt-6:wt+5;na.goal=gl;na.program=mkSplit(sp);na.programMeta={name:`HANBAY ${gl} Blok 1`,weeks:6,updatedAt:'Az önce',publishedBanner:true};na.macros={train:{kcal:tk,p,c,f},off:{kcal:tk-250,p,c:Math.max(60,c-60),f}};na.packageDaysLeft=28;na.feeTotal=3000;na.feePaid=3000;na.hudReport=null;
+      st.athletes.push(na);st.activeAthleteId=na.id;save();this.clsM();toast(`🎉 ${nm} eklendi!`);
+    },
+    arcAth(id){if(st.athletes.filter(x=>!x.archived).length<=1){toast('⚠️ En az 1 aktif danışan kalmalı.');return;}const t=st.athletes.find(x=>x.id===id);if(t){t.archived=true;save();render();toast('📦 Arşivlendi.');}},
+    restAth(id){const t=st.athletes.find(x=>x.id===id);if(t){t.archived=false;st.activeAthleteId=t.id;save();render();toast('↩️ Geri alındı.');}},
+    delAth(id){if(st.athletes.length<=1)return;st.athletes=st.athletes.filter(x=>x.id!==id);save();render();toast('🗑️ Silindi.');},
+
+    saveMac(){const a=ath();a.macros.train={kcal:Number(document.getElementById('mt-k').value)||0,p:Number(document.getElementById('mt-p').value)||0,c:Number(document.getElementById('mt-c').value)||0,f:Number(document.getElementById('mt-f').value)||0};a.macros.off={kcal:Number(document.getElementById('mo-k').value)||0,p:Number(document.getElementById('mo-p').value)||0,c:Number(document.getElementById('mo-c').value)||0,f:Number(document.getElementById('mo-f').value)||0};save();render();toast('💾 Güncellendi!');},
+    addMeal(){ath().meals.push({id:'m_'+Date.now(),title:`Öğün ${ath().meals.length+1}`,items:[]});save();render();},
+    rmMeal(i){ath().meals.splice(i,1);save();render();},
+    foodModal(mi){modal=`<div class="mbk" onclick="if(event.target===this)HB.clsM()"><div class="mbox"><div class="ch"><div class="ct">+ Besin Ekle</div><button class="btn bdrk bxs" onclick="HB.clsM()">✕</button></div><div style="margin-bottom:6px"><span class="lbl">Ad</span><input id="fn"/></div><div class="g4" style="margin-bottom:8px"><div><span class="lbl">Gr</span><input id="fg" type="number" value="150"/></div><div><span class="lbl">P</span><input id="fp" type="number" value="34"/></div><div><span class="lbl">K</span><input id="fc" type="number" value="0"/></div><div><span class="lbl">Y</span><input id="ff" type="number" value="4"/></div></div><button class="btn bred wf" onclick="HB.svFood(${mi})">+ Ekle</button></div></div>`;render();},
+    svFood(mi){const nm=document.getElementById('fn').value.trim();if(!nm)return;const g=Number(document.getElementById('fg').value)||100,p=Number(document.getElementById('fp').value)||0,c=Number(document.getElementById('fc').value)||0,f=Number(document.getElementById('ff').value)||0;ath().meals[mi].items.push({name:nm,gram:g,p,c,f,kcal:p*4+c*4+f*9,alt:''});save();this.clsM();},
+    rmFood(mi,ii){ath().meals[mi].items.splice(ii,1);save();render();},
+    ciAct(ac){const a=ath();let l='',n='';if(ac==='carbPlus'){a.macros.train.c+=25;a.macros.train.kcal+=100;l='+25g Karb';n='Doluluk için artırıldı.';}if(ac==='carbMinus'){a.macros.train.c=Math.max(50,a.macros.train.c-20);a.macros.train.kcal-=80;l='-20g Karb';n='Yağ yakım hızı artırıldı.';}if(ac==='cardioPlus'){a.cardio.duration+=15;l='+15 dk Kardiyo';n=`Yeni: ${a.cardio.duration} dk.`;}if(ac==='deload'){a.pinnedNote='DELOAD HAFTASI: Setleri %30 azalt, RIR 3-4.';l='Deload Uygulandı';n='Toparlanma başlatıldı.';}a.checkinPending=false;a.decisions.unshift({date:'Şimdi',action:l,note:n});save();render();toast('✅ '+l);},
+    vidOk(){ath().videoPending=false;save();render();toast('🎥 İncelendi!');},
+    dlJSON(){const bl=new Blob([JSON.stringify(st,null,2)],{type:'application/json'}),l=document.createElement('a');l.href=URL.createObjectURL(bl);l.download=`HANBAY_Yedek_${new Date().toISOString().slice(0,10)}.json`;l.click();toast('💾 JSON yedeği indirildi!');},
+    upJSON(inp){const f=inp.files&&inp.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{try{const p=JSON.parse(e.target.result);if(p&&Array.isArray(p.athletes)){st=Object.assign(st,p);save();render();toast('✅ Geri yüklendi!');}}catch(err){toast('⚠️ Hatalı JSON.');}};r.readAsText(f);},
+    extPkg(id,d){const x=st.athletes.find(a=>a.id===id);if(x){x.packageDaysLeft+=d;save();render();toast(`⏳ +${d} gün uzatıldı.`);}},
+    colBal(id){const x=st.athletes.find(a=>a.id===id);if(x){x.feePaid=x.feeTotal;save();render();toast('💰 Tahsil edildi.');}},
+    waRen(id){const x=st.athletes.find(a=>a.id===id);if(x)window.open(`https://wa.me/${x.phone||''}?text=${encodeURIComponent(`Selam ${x.name}, HANBAY Coaching paketinin bitimine ${x.packageDaysLeft} gün kaldı. Yeni dönem planlamamızı kesintisiz sürdürelim 💪`)}`,'_blank');},
+
+    // --- HUD Studio Actions ---
+    openHud(ex){hud.open=true;hud.ex=ex||'Form Analizi';hud.src='sim';hud.play=true;render();},
+    closeHud(){stopHud();hud.open=false;render();},
+    hudSrc(s){stopHud();hud.src=s;render();},
+    hudVid(inp){const f=inp.files&&inp.files[0];if(!f)return;stopHud();hud.vUrl=URL.createObjectURL(f);hud.src='video';render();setTimeout(()=>{const v=document.getElementById('hud-ve');if(v)v.playbackRate=hud.spd;},60);},
+    async hudCam(){
+      stopHud();if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){hud.src='sim';render();toast('⚠️ Kamera desteklenmiyor.');return;}
+      try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});hud.stream=s;hud.src='camera';render();setTimeout(()=>{const c=document.getElementById('hud-ce');if(c)c.srcObject=s;},60);}
+      catch(e){hud.src='sim';render();toast('📷 Kamera izni yok; Simülasyon açıldı.');}
+    },
+    hudPre(k){if(!HPRE[k])return;hud.pre=k;hud.pts=JSON.parse(JSON.stringify(HPRE[k].pts));render();},
+    hudGrd(){hud.grid=!hud.grid;render();},
+    hudSpd(s){hud.spd=s;const v=document.getElementById('hud-ve');if(v)v.playbackRate=s;render();},
+    hudTog(){if(hud.src==='sim')hud.play=!hud.play;else{const v=document.getElementById('hud-ve');if(v){if(v.paused)v.play();else v.pause();}}},
+    hudStep(d){if(hud.src==='sim'){hud.play=false;hud.ph+=d*4;}else{const v=document.getElementById('hud-ve');if(v){v.pause();v.currentTime=Math.max(0,Math.min(v.duration||999,v.currentTime+d));}}},
+    tutPh(p){
+      const now=performance.now();
+      if(hud.tPh!=='idle'&&hud.pStart){const dt=(now-hud.pStart)/1000;if(hud.tPh==='ecc')hud.ecc+=dt;else if(hud.tPh==='pause')hud.pau+=dt;else if(hud.tPh==='con')hud.con+=dt;}
+      hud.tPh=p;hud.pStart=now;
+      if(!hud.tId)hud.tId=setInterval(()=>{
+        if(!hud.open||hud.tPh==='idle')return;const n=performance.now(),dt=(n-hud.pStart)/1000;hud.pStart=n;
+        if(hud.tPh==='ecc')hud.ecc+=dt;else if(hud.tPh==='pause')hud.pau+=dt;else if(hud.tPh==='con')hud.con+=dt;
+        const el=document.getElementById('hud-tut');if(el)el.textContent=`Eks: ${hud.ecc.toFixed(1)}s • Dip: ${hud.pau.toFixed(1)}s • Kon: ${hud.con.toFixed(1)}s | Toplam: ${(hud.ecc+hud.pau+hud.con).toFixed(1)}s`;
+      },100);
+      render();
+    },
+    tutEnd(){if(hud.tPh!=='idle'&&hud.pStart){const dt=(performance.now()-hud.pStart)/1000;if(hud.tPh==='ecc')hud.ecc+=dt;else if(hud.tPh==='pause')hud.pau+=dt;else if(hud.tPh==='con')hud.con+=dt;}hud.tPh='idle';hud.reps++;beep('high');render();},
+    tutRst(){hud.tPh='idle';hud.ecc=0;hud.pau=0;hud.con=0;hud.reps=0;render();},
+    hudSend(){
+      const a=ath(),ang=hudAngle(hud.pts),pre=HPRE[hud.pre]||HPRE.knee,tot=(hud.ecc+hud.pau+hud.con).toFixed(1),tmp=`Eks: ${hud.ecc.toFixed(1)}s • Dip: ${hud.pau.toFixed(1)}s • Kon: ${hud.con.toFixed(1)}s | Toplam: ${tot}s`,nt=document.getElementById('hud-nt')?.value.trim()||`${pre.lbl}: ${ang}°`;
+      a.hudReport={exercise:hud.ex,preset:pre.lbl,angle:ang,tempo:tmp,note:nt,updatedAt:'Az önce'};
+      if(st.mode==='client'){a.videoPending=true;a.videoNote=`📐 HUD Raporu (${hud.ex}): ${ang}° • ${tmp}`;}
+      save();this.closeHud();toast(st.mode==='client'?'📤 HUD Form Raporu koça gönderildi!':'💾 Analiz kaydedildi!');
+    },
+    clsM(){modal='';render();}
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>
