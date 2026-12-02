@@ -376,6 +376,17 @@
       color:var(--mut);
       word-break:break-all;
     }
+    .form-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:8px;
+    }
+    .field-lbl{
+      font-size:11px;
+      color:var(--mut);
+      margin-bottom:4px;
+      display:block;
+    }
     .bottom-nav{
       position:fixed;
       left:0;
@@ -391,34 +402,86 @@
       max-width:520px;
       margin:0 auto;
       display:grid;
-      grid-template-columns:repeat(5,1fr);
-      gap:6px;
+      grid-template-columns:repeat(2,1fr);
+      gap:8px;
       align-items:center;
     }
     .nav-item{
-      background:transparent;
-      border:1px solid transparent;
+      background:var(--c2);
+      border:1px solid var(--bd);
       color:var(--mut);
-      padding:6px 4px;
+      padding:8px 10px;
       border-radius:10px;
-      font-size:11px;
-      display:flex;
-      flex-direction:column;
-      align-items:center;
-      gap:2px;
-    }
-    .nav-item.active-prog{
-      background:var(--red);
-      color:#fff;
       font-size:12px;
       font-weight:700;
-      padding:9px 8px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:6px;
     }
+    .nav-item.active-prog,
     .nav-item.active-sync{
       background:var(--red);
+      border-color:var(--red);
       color:#fff;
-      font-size:12px;
-      font-weight:700;
-      padding:9px 8px;
     }
-    .hidden{display:none !important
+    .hidden{display:none !important;}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="top-header">
+      <div class="brand-left">
+        <div class="hb-logo">HB</div>
+        <div>
+          <div class="brand-name">HANBAY COACHING</div>
+          <div class="brand-sub">Natural Physique &amp; Split System</div>
+          <div class="ver-strip">
+            <span class="ver-badge">v1.4</span>
+            <span class="ver-date">02 Ara 2026</span>
+          </div>
+        </div>
+      </div>
+      <div class="mode-switch">
+        <button type="button" id="roleCoachBtn" class="mode-btn active">Koç</button>
+        <button type="button" id="roleClientBtn" class="mode-btn">Öğrenci</button>
+      </div>
+    </header>
+
+    <section id="programTab">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Öğrenci &amp; Durum</div>
+          <span id="activeRoleTag" class="badge-ok">Koç Modu</span>
+        </div>
+        <div id="clientChips" class="chip-row"></div>
+        <div id="filterRow" class="filter-row">
+          <button type="button" class="filter-btn active" data-filter="all">Tümü</button>
+          <button type="button" class="filter-btn" data-filter="cut">Mini Cut</button>
+          <button type="button" class="filter-btn" data-filter="pplul">PPL/UL</button>
+          <button type="button" class="filter-btn" data-filter="alert">Uyarı</button>
+        </div>
+        <div id="alertList" class="alert-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title" id="selectedClientTitle">Hanifi Bayram</div>
+          <span id="selectedPhaseBadge" class="ver-badge">Mini Cut</span>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="stat-main" id="statWeight">81.2 kg</div>
+            <div class="stat-sub">Güncel Kilo</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-main" id="statSplit">5 Gün PPL/UL</div>
+            <div class="stat-sub">Antrenman Split</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-main" id="statAdherence">%94</div>
+            <div class="stat-sub">Uyum Oranı</div>
+          </div>
+        </div>
+        <div class="note-box" id="coachNoteBox">
+          H
