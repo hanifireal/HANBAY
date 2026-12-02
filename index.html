@@ -501,4 +501,1401 @@
       justify-content:space-between;
       gap:8px;
       background:var(--c2);
-      border:1px solid var
+      border:1px solid var(--bd);
+      border-radius:10px;
+      padding:9px 10px;
+    }
+    .checkin-list{
+      display:flex;
+      flex-direction:column;
+      gap:7px;
+    }
+    .checkin-item{
+      background:var(--c2);
+      border:1px solid var(--bd);
+      border-radius:10px;
+      padding:9px 10px;
+      font-size:12px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+    }
+    .qr-box{
+      background:#fff;
+      color:#111;
+      border-radius:14px;
+      padding:14px;
+      text-align:center;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:8px;
+    }
+    .qr-grid{
+      display:grid;
+      grid-template-columns:repeat(15,10px);
+      gap:2px;
+      padding:8px;
+      background:#fff;
+      border:2px solid #111;
+      border-radius:8px;
+    }
+    .qr-cell{width:10px;height:10px;}
+    .code-box{
+      background:#0C0C10;
+      border:1px solid var(--bd);
+      border-radius:10px;
+      padding:9px 10px;
+      font-size:11px;
+      color:var(--mut);
+      word-break:break-all;
+      max-height:84px;
+      overflow-y:auto;
+    }
+    .note-ok{
+      font-size:11.5px;
+      color:#6EE7B7;
+      min-height:16px;
+    }
+    .bottom-nav{
+      position:fixed;
+      left:0;
+      right:0;
+      bottom:0;
+      z-index:40;
+      background:rgba(14,14,18,.96);
+      backdrop-filter:blur(10px);
+      border-top:1px solid var(--bd);
+      padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+    }
+    .bottom-inner{
+      max-width:520px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:5px;
+      align-items:center;
+    }
+    .nav-item{
+      background:var(--c2);
+      border:1px solid var(--bd);
+      color:var(--mut);
+      padding:7px 2px;
+      border-radius:10px;
+      font-size:10.5px;
+      font-weight:700;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:2px;
+      line-height:1.15;
+    }
+    .nav-icon{font-size:14px;line-height:1;}
+    .nav-item.active{
+      background:var(--red);
+      border-color:var(--red);
+      color:#fff;
+    }
+    .hidden{display:none !important;}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="top-header">
+      <div class="brand-left">
+        <div class="hb-logo">HB</div>
+        <div>
+          <div class="brand-name">HANBAY COACHING</div>
+          <div class="brand-sub">Natural Physique &amp; Split System</div>
+          <div class="ver-strip">
+            <span class="ver-badge">v1.5</span>
+            <span class="ver-date">02 Ara 2026</span>
+          </div>
+        </div>
+      </div>
+      <div class="mode-switch">
+        <button type="button" id="roleCoachBtn" class="mode-btn active">Koç</button>
+        <button type="button" id="roleClientBtn" class="mode-btn">Öğrenci</button>
+      </div>
+    </header>
+
+    <!-- SEKME 1: PANEL / PROGRAM & HACİM -->
+    <section id="tab-panel" class="tab-panel">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Öğrenci &amp; Durum</div>
+          <span id="activeRoleTag" class="badge-ok">Koç Modu</span>
+        </div>
+        <div id="clientChips" class="chip-row"></div>
+        <div id="filterRow" class="filter-row">
+          <button type="button" class="filter-btn active" data-filter="all">Tümü</button>
+          <button type="button" class="filter-btn" data-filter="cut">Mini Cut</button>
+          <button type="button" class="filter-btn" data-filter="pplul">PPL/UL</button>
+          <button type="button" class="filter-btn" data-filter="alert">Uyarı</button>
+        </div>
+        <div id="alertList" class="alert-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title" id="selectedClientTitle">Hanifi Bayram</div>
+          <span id="selectedPhaseBadge" class="ver-badge">Mini Cut</span>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="stat-main" id="statWeight">81.2 kg</div>
+            <div class="stat-sub">Güncel Kilo</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-main" id="statSplit">5 Gün PPL/UL</div>
+            <div class="stat-sub">Antrenman Split</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-main" id="statAdherence">%94</div>
+            <div class="stat-sub">Uyum Oranı</div>
+          </div>
+        </div>
+        <div class="note-box" id="coachNoteView"></div>
+        <div id="coachNoteEditWrap" class="hidden" style="display:flex;flex-direction:column;gap:7px;">
+          <textarea id="coachNoteInput" placeholder="Koç notu / haftalık yönlendirme..."></textarea>
+          <button type="button" class="btn-red" id="saveCoachNoteBtn">Koç Notunu Güncelle</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Haftalık Kas Hacmi (Set)</div>
+          <span id="totalSetsBadge" class="badge-ok">0 Set</span>
+        </div>
+        <div id="muscleVolumeList" style="display:flex;flex-direction:column;gap:6px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Kilo Trend Grafiği</div>
+          <span id="weightDeltaTag" class="badge-ok">0.0 kg</span>
+        </div>
+        <div class="chart-wrap">
+          <div class="chart-meta">
+            <span id="chartRangeLabel">Son Check-in Kayıtları</span>
+            <span id="chartMinMax">-</span>
+          </div>
+          <svg id="weightSvg" viewBox="0 0 320 110" width="100%" height="110" style="display:block;"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKME 2: ANTRENMAN & RIR -->
+    <section id="tab-workout" class="tab-panel hidden">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">5 Günlük Split &amp; RIR Takibi</div>
+          <span id="workoutAthleteTag" class="badge-ok">Hanifi Bayram</span>
+        </div>
+        <div id="splitTabs" class="split-tabs"></div>
+
+        <div class="timer-bar">
+          <div>
+            <div style="font-size:10.5px;color:var(--mut);">Dinlenme Sayacı</div>
+            <div class="timer-display" id="timerDisplay">02:00</div>
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;">
+            <button type="button" class="btn-sm" data-sec="90">90s</button>
+            <button type="button" class="btn-sm" data-sec="120">120s</button>
+            <button type="button" class="btn-sm" data-sec="180">180s</button>
+            <button type="button" class="btn-sm btn-cyn" id="timerToggleBtn">Başlat</button>
+            <button type="button" class="btn-sm" id="timerResetBtn">Sıfırla</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="exerciseList" style="display:flex;flex-direction:column;gap:10px;"></div>
+
+      <div class="card" id="addExerciseCard">
+        <div class="card-head">
+          <div class="card-title">Güne Hareket Ekle</div>
+          <span class="sub-muted">Koç Düzenleme</span>
+        </div>
+        <div class="row-2">
+          <div>
+            <label class="field-lbl" for="newExName">Hareket Adı</label>
+            <input id="newExName" type="text" placeholder="Örn: Incline DB Press" />
+          </div>
+          <div>
+            <label class="field-lbl" for="newExMuscle">Kas Grubu</label>
+            <select id="newExMuscle">
+              <option value="Göğüs">Göğüs</option>
+              <option value="Sırt">Sırt</option>
+              <option value="Bacak">Bacak</option>
+              <option value="Omuz">Omuz</option>
+              <option value="Kol">Kol</option>
+            </select>
+          </div>
+        </div>
+        <div class="row-2">
+          <div>
+            <label class="field-lbl" for="newExTarget">Hedef Tekrar / RIR</label>
+            <input id="newExTarget" type="text" value="8-10 tekrar • RIR 1" />
+          </div>
+          <div>
+            <label class="field-lbl" for="newExSets">Set Sayısı</label>
+            <input id="newExSets" type="number" min="1" max="8" value="3" />
+          </div>
+        </div>
+        <button type="button" class="btn-red" id="addExerciseBtn">Hareketi Programa Ekle</button>
+        <div class="note-ok" id="workoutStatusText"></div>
+      </div>
+    </section>
+
+    <!-- SEKME 3: BESLENME & MAKRO -->
+    <section id="tab-macro" class="tab-panel hidden">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Gün Tipi &amp; Aktif Makro Hedefi</div>
+          <span id="activeDayLabel" style="font-size:12px;font-weight:800;color:#6EE7B7;">İdman Günü</span>
+        </div>
+
+        <div class="day-toggle">
+          <button type="button" class="day-btn active-train" id="trainDayBtn">İdman Günü</button>
+          <button type="button" class="day-btn" id="offDayBtn">Off-Day</button>
+        </div>
+
+        <div class="macro-summary">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
+            <span class="kcal-big" id="targetKcalText">2350 kcal</span>
+            <span id="targetAthleteText" class="sub-muted">Hanifi Bayram</span>
+          </div>
+          <div class="row-3">
+            <div class="macro-box">
+              <div class="macro-val" id="targetProText" style="color:#6EE7B7;">195g</div>
+              <div class="macro-lbl">Protein</div>
+            </div>
+            <div class="macro-box">
+              <div class="macro-val" id="targetCarbText" style="color:#67E8F9;">235g</div>
+              <div class="macro-lbl">Karbonhidrat</div>
+            </div>
+            <div class="macro-box">
+              <div class="macro-val" id="targetFatText" style="color:#FCD34D;">68g</div>
+              <div class="macro-lbl">Yağ</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="macroEditBlock" style="display:flex;flex-direction:column;gap:8px;">
+          <div class="row-3">
+            <div>
+              <label class="field-lbl" for="editPro">Protein (g)</label>
+              <input id="editPro" type="number" min="0" step="1" />
+            </div>
+            <div>
+              <label class="field-lbl" for="editCarb">Karb (g)</label>
+              <input id="editCarb" type="number" min="0" step="1" />
+            </div>
+            <div>
+              <label class="field-lbl" for="editFat">Yağ (g)</label>
+              <input id="editFat" type="number" min="0" step="1" />
+            </div>
+          </div>
+          <button type="button" class="btn-red" id="saveTargetBtn">Seçili Gün Hedefini Kaydet</button>
+          <div class="note-ok" id="targetStatusText"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Besin Değişim (Swap) Hesaplayıcı</div>
+          <span id="swapBasisTag" style="font-size:11.5px;font-weight:700;color:#FCD34D;">Karb Bazlı</span>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <label class="field-lbl" for="fromFoodSelect">Mevcut Besin</label>
+            <select id="fromFoodSelect"></select>
+          </div>
+          <div>
+            <label class="field-lbl" for="fromGramsInput">Miktar (g)</label>
+            <input id="fromGramsInput" type="number" min="1" step="5" value="200" />
+          </div>
+        </div>
+
+        <div>
+          <label class="field-lbl" for="toFoodSelect">Yerine Geçecek Besin</label>
+          <select id="toFoodSelect"></select>
+        </div>
+
+        <div class="swap-result">
+          <div>
+            <div class="sub-muted" id="swapDetailText">200g Pişmiş Pirinç → 56.0g Karb</div>
+            <div style="font-size:12.5px;font-weight:700;" id="swapTargetName">Yulaf Ezmesi (Kuru)</div>
+          </div>
+          <div class="swap-gram" id="swapResultGrams">93 g</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Günlük NEAT, Kardiyo &amp; Su</div>
+        </div>
+        <div class="row-2">
+          <div>
+            <label class="field-lbl" for="stepsInput">Adım Sayısı</label>
+            <input id="stepsInput" type="number" min="0" step="100" placeholder="10000" />
+          </div>
+          <div>
+            <label class="field-lbl" for="cardioInput">Kardiyo (dk)</label>
+            <input id="cardioInput" type="number" min="0" step="5" placeholder="25" />
+          </div>
+        </div>
+        <div class="water-row">
+          <div>
+            <div style="font-size:12px;font-weight:700;">Su Tüketimi (250 ml / bardak)</div>
+            <div class="sub-muted" id="waterText">0 bardak (0.00 L)</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" id="waterMinusBtn">-1</button>
+            <button type="button" class="btn-grn" id="waterPlusBtn">+1</button>
+          </div>
+        </div>
+        <button type="button" class="btn-grn" id="saveDailyBtn">Günlük Takibi Kaydet</button>
+        <div class="note-ok" id="dailyStatusText"></div>
+      </div>
+    </section>
+
+    <!-- SEKME 4: FORM & CHECK-IN -->
+    <section id="tab-form" class="tab-panel hidden">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Yeni Form Check-in Ekle</div>
+          <span id="formAthleteTag" class="badge-ok">Hanifi Bayram</span>
+        </div>
+        <div class="form-grid">
+          <div>
+            <label class="field-lbl" for="ciWeight">Sabah Aç Kilo (kg)</label>
+            <input id="ciWeight" type="number" step="0.1" min="30" max="200" placeholder="81.0" />
+          </div>
+          <div>
+            <label class="field-lbl" for="ciWaist">Bel Çevresi (cm)</label>
+            <input id="ciWaist" type="number" step="0.5" min="40" max="160" placeholder="80" />
+          </div>
+        </div>
+        <div class="form-grid">
+          <div>
+            <label class="field-lbl" for="ciArm">Kol Çevresi (cm)</label>
+            <input id="ciArm" type="number" step="0.1" min="20" max="70" placeholder="41.0" />
+          </div>
+          <div>
+            <label class="field-lbl" for="ciEnergy">Uyku / Enerji (1-10)</label>
+            <input id="ciEnergy" type="number" min="1" max="10" value="8" />
+          </div>
+        </div>
+        <div>
+          <label class="field-lbl" for="ciNote">Form &amp; Ödem Notu</label>
+          <input id="ciNote" type="text" placeholder="Örn: Karın hatları daha net, pump iyi" />
+        </div>
+        <button type="button" class="btn-red" id="saveCheckinBtn">Check-in Kaydet</button>
+        <div class="note-ok" id="checkinStatusText"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Check-in Geçmişi</div>
+          <span id="checkinCountTag" class="sub-muted">0 kayıt</span>
+        </div>
+        <div id="checkinList" class="checkin-list"></div>
+      </div>
+    </section>
+
+    <!-- SEKME 5: SENKRON & QR -->
+    <section id="tab-sync" class="tab-panel hidden">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Cihazlar Arası Veri Senkronizasyonu</div>
+          <span class="ver-badge">v1.5 Sync</span>
+        </div>
+        <div class="qr-box">
+          <div id="qrGrid" class="qr-grid" aria-label="Senkronizasyon Matrisi"></div>
+          <div style="font-size:11.5px;font-weight:700;" id="qrCaption">HANBAY • Aktif Yedek Kodu</div>
+        </div>
+        <div class="code-box" id="exportCodeBox"></div>
+        <div class="row-2">
+          <button type="button" class="btn-grn" id="copySyncBtn">Yedek Kodunu Kopyala</button>
+          <button type="button" class="btn-cyn" id="refreshSyncBtn">Kodu Yenile</button>
+        </div>
+        <div class="note-ok" id="syncExportStatus"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">Başka Cihazdan Veri Al</div>
+        </div>
+        <textarea id="importCodeInput" placeholder="Koç veya öğrenciden gelen HANBAY yedek kodunu buraya yapıştır..."></textarea>
+        <div class="row-2">
+          <button type="button" class="btn-red" id="importSyncBtn">Veriyi İçe Aktar</button>
+          <button type="button" id="resetAllBtn">Varsayılana Sıfırla</button>
+        </div>
+        <div class="note-ok" id="syncImportStatus"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 5 SEKMELİ ALT NAVİGASYON -->
+  <nav class="bottom-nav" aria-label="Ana Menü">
+    <div class="bottom-inner">
+      <button type="button" class="nav-item active" data-tab="panel">
+        <span class="nav-icon">📊</span><span>Panel</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="workout">
+        <span class="nav-icon">🏋️</span><span>İdman</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="macro">
+        <span class="nav-icon">🥩</span><span>Makro</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="form">
+        <span class="nav-icon">📐</span><span>Form</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="sync">
+        <span class="nav-icon">🔄</span><span>Sync</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "hanbay_system_v15";
+      const SPLIT_DAYS = ["Pull", "Push", "Legs", "Upper", "Lower"];
+
+      const FOODS = {
+        rice_cooked:   { label: "Pişmiş Pirinç",        mode: "carb", per100: 28.0 },
+        rice_raw:      { label: "Çiğ Pirinç",           mode: "carb", per100: 78.0 },
+        oats_dry:      { label: "Yulaf Ezmesi (Kuru)",  mode: "carb", per100: 60.0 },
+        pasta_cooked:  { label: "Pişmiş Makarna",       mode: "carb", per100: 25.0 },
+        potato_boiled: { label: "Haşlanmış Patates",    mode: "carb", per100: 17.0 },
+        bread_whole:   { label: "Tam Buğday Ekmek",     mode: "carb", per100: 45.0 },
+        chicken_raw:   { label: "Tavuk Göğsü (Çiğ)",    mode: "pro",  per100: 22.5 },
+        chicken_cook:  { label: "Tavuk Göğsü (Pişmiş)", mode: "pro",  per100: 31.0 },
+        turkey_raw:    { label: "Hindi Göğsü (Çiğ)",    mode: "pro",  per100: 24.0 },
+        beef_lean_raw: { label: "Yağsız Dana (Çiğ)",    mode: "pro",  per100: 21.0 },
+        liver_raw:     { label: "Dana/Kuzu Ciğer (Çiğ)",mode: "pro",  per100: 20.5 },
+        lor_cheese:    { label: "Yağsız Lor Peyniri",   mode: "pro",  per100: 17.0 },
+        egg_whole:     { label: "Tam Yumurta",          mode: "pro",  per100: 12.6 }
+      };
+
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function makeSets(count, kg, reps, rir) {
+        const arr = [];
+        for (let i = 0; i < count; i++) {
+          arr.push({
+            type: i === 0 ? "Top" : "Back",
+            kg: kg,
+            reps: reps,
+            rir: rir,
+            done: false
+          });
+        }
+        return arr;
+      }
+
+      function defaultSplit() {
+        return {
+          Pull: [
+            { name: "Weighted Pull-Up / Lat Pulldown", muscle: "Sırt", target: "6-8 tekrar • RIR 1", sets: makeSets(3, 75, 8, 1) },
+            { name: "Chest Supported Row", muscle: "Sırt", target: "8-10 tekrar • RIR 1", sets: makeSets(3, 60, 10, 1) },
+            { name: "Rear Delt Fly", muscle: "Omuz", target: "12-15 tekrar • RIR 0-1", sets: makeSets(3, 14, 14, 1) },
+            { name: "Incline DB Curl", muscle: "Kol", target: "8-12 tekrar • RIR 1", sets: makeSets(3, 14, 10, 1) }
+          ],
+          Push: [
+            { name: "Incline Machine / DB Press", muscle: "Göğüs", target: "6-8 tekrar • RIR 1", sets: makeSets(3, 34, 8, 1) },
+            { name: "Flat Cable / Pec Deck Fly", muscle: "Göğüs", target: "10-12 tekrar • RIR 0-1", sets: makeSets(3, 55, 11, 1) },
+            { name: "Cable Lateral Raise", muscle: "Omuz", target: "12-15 tekrar • RIR 0-1", sets: makeSets(4, 10, 14, 1) },
+            { name: "Overhead Triceps Extension", muscle: "Kol", target: "10-12 tekrar • RIR 1", sets: makeSets(3, 30, 11, 1) }
+          ],
+          Legs: [
+            { name: "Hack Squat / Pendulum", muscle: "Bacak", target: "6-8 tekrar • RIR 1-2", sets: makeSets(3, 100, 8, 1) },
+            { name: "Romanian Deadlift", muscle: "Bacak", target: "8-10 tekrar • RIR 1-2", sets: makeSets(3, 95, 9, 2) },
+            { name: "Leg Extension", muscle: "Bacak", target: "10-12 tekrar • RIR 0-1", sets: makeSets(3, 65, 12, 1) },
+            { name: "Seated Leg Curl", muscle: "Bacak", target: "10-12 tekrar • RIR 1", sets: makeSets(3, 55, 11, 1) }
+          ],
+          Upper: [
+            { name: "Flat DB Press", muscle: "Göğüs", target: "8-10 tekrar • RIR 1", sets: makeSets(3, 36, 9, 1) },
+            { name: "Single Arm Cable Row", muscle: "Sırt", target: "8-10 tekrar • RIR 1", sets: makeSets(3, 45, 10, 1) },
+            { name: "Shoulder Press Machine", muscle: "Omuz", target: "8-10 tekrar • RIR 1", sets: makeSets(3, 50, 9, 1) },
+            { name: "Hammer Curl + Pushdown", muscle: "Kol", target: "10-12 tekrar • RIR 1", sets: makeSets(3, 16, 11, 1) }
+          ],
+          Lower: [
+            { name: "Leg Press", muscle: "Bacak", target: "8-10 tekrar • RIR 1", sets: makeSets(3, 160, 10, 1) },
+            { name: "Lying Leg Curl", muscle: "Bacak", target: "10-12 tekrar • RIR 1", sets: makeSets(3, 45, 11, 1) },
+            { name: "Bulgarian Split Squat", muscle: "Bacak", target: "8-10 tekrar • RIR 1", sets: makeSets(2, 22, 9, 1) },
+            { name: "Standing Calf Raise", muscle: "Bacak", target: "12-15 tekrar • RIR 0-1", sets: makeSets(4, 70, 14, 1) }
+          ]
+        };
+      }
+
+      function defaultState() {
+        return {
+          role: "coach",
+          activeTab: "panel",
+          activeFilter: "all",
+          activeDay: "Pull",
+          selectedClient: "Hanifi Bayram",
+          clients: {
+            "Hanifi Bayram": {
+              phase: "Mini Cut",
+              tags: ["cut", "pplul"],
+              splitLabel: "5 Gün PPL/UL",
+              adherence: 94,
+              alert: "",
+              coachNote: "Mini cut 2. hafta: Üst vücut top setlerde RIR 1 koru, off-day adımı 10.000 altına düşmesin.",
+              dayType: "train",
+              train: { pro: 195, carb: 260, fat: 60 },
+              off:   { pro: 195, carb: 185, fat: 68 },
+              daily: { steps: 10500, cardio: 25, waterCups: 14 },
+              split: defaultSplit(),
+              checkins: [
+                { date: "18 Kas", weight: 82.0, waist: 81.5, arm: 41.0, energy: 8, note: "Mini cut başlangıç" },
+                { date: "25 Kas", weight: 81.5, waist: 80.5, arm: 41.0, energy: 8, note: "Güç korunuyor" },
+                { date: "02 Ara", weight: 81.0, waist: 79.8, arm: 41.1, energy: 9, note: "Bel inceldi, karın hatları netleşiyor" }
+              ]
+            },
+            "Sami": {
+              phase: "Yağ Yakımı",
+              tags: ["cut", "pplul", "alert"],
+              splitLabel: "5 Gün PPL/UL",
+              adherence: 84,
+              alert: "Sami: Son 3 gün su ve adım hedefi altında kaldı.",
+              coachNote: "Protein hedefini şaşmadan tamamla; akşam karbonhidratını idman sonrasına topla.",
+              dayType: "train",
+              train: { pro: 185, carb: 215, fat: 62 },
+              off:   { pro: 185, carb: 155, fat: 66 },
+              daily: { steps: 6800, cardio: 15, waterCups: 8 },
+              split: defaultSplit(),
+              checkins: [
+                { date: "18 Kas", weight: 92.4, waist: 96.0, arm: 38.5, energy: 7, note: "İlk ölçüm" },
+                { date: "25 Kas", weight: 91.5, waist: 95.0, arm: 38.5, energy: 7, note: "Hafta sonu uyum düştü" },
+                { date: "02 Ara", weight: 90.8, waist: 94.0, arm: 38.6, energy: 8, note: "Düşüş devam ediyor" }
+              ]
+            },
+            "Burak": {
+              phase: "Lean Bulk",
+              tags: ["pplul"],
+              splitLabel: "5 Gün PPL/UL",
+              adherence: 91,
+              alert: "",
+              coachNote: "Incline Press ve Hack Squat'ta +2.5 kg progressive overload dene.",
+              dayType: "train",
+              train: { pro: 190, carb: 320, fat: 72 },
+              off:   { pro: 190, carb: 250, fat: 75 },
+              daily: { steps: 8500, cardio: 10, waterCups: 12 },
+              split: defaultSplit(),
+              checkins: [
+                { date: "18 Kas", weight: 76.2, waist: 78.0, arm: 39.2, energy: 9, note: "İdman verimi yüksek" },
+                { date: "02 Ara", weight: 76.8, waist: 78.2, arm: 39.5, energy: 9, note: "Temiz artış" }
+              ]
+            },
+            "Barış": {
+              phase: "Recomp",
+              tags: ["pplul", "alert"],
+              splitLabel: "4-5 Gün UL",
+              adherence: 87,
+              alert: "Barış: Bu haftaki check-in ölçümü bekleniyor.",
+              coachNote: "Uyku 7 saatin altına düşmesin, çekiş günlerinde bel stabilitesine dikkat.",
+              dayType: "off",
+              train: { pro: 180, carb: 230, fat: 65 },
+              off:   { pro: 180, carb: 170, fat: 70 },
+              daily: { steps: 9100, cardio: 20, waterCups: 11 },
+              split: defaultSplit(),
+              checkins: [
+                { date: "20 Kas", weight: 84.5, waist: 86.0, arm: 40.0, energy: 7, note: "Başlangıç" },
+                { date: "27 Kas", weight: 84.1, waist: 85.4, arm: 40.1, energy: 8, note: "Belde toparlanma var" }
+              ]
+            }
+          }
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          if (!parsed || !parsed.clients || !Object.keys(parsed.clients).length) return defaultState();
+          if (!parsed.clients[parsed.selectedClient]) {
+            parsed.selectedClient = Object.keys(parsed.clients)[0];
+          }
+          return parsed;
+        } catch (e) {
+          return defaultState();
+        }
+      }
+
+      let state = loadState();
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function currentClient() {
+        return state.clients[state.selectedClient] || state.clients[Object.keys(state.clients)[0]];
+      }
+
+      function latestWeight(c) {
+        if (!c.checkins || !c.checkins.length) return "-";
+        return Number(c.checkins[c.checkins.length - 1].weight).toFixed(1) + " kg";
+      }
+
+      function calcKcal(m) {
+        return (Number(m.pro) || 0) * 4 + (Number(m.carb) || 0) * 4 + (Number(m.fat) || 0) * 9;
+      }
+
+      function todayShort() {
+        const d = new Date();
+        const months = ["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"];
+        return String(d.getDate()).padStart(2, "0") + " " + months[d.getMonth()];
+      }
+
+      // ---- DOM REFERANSLARI ----
+      const roleCoachBtn = document.getElementById("roleCoachBtn");
+      const roleClientBtn = document.getElementById("roleClientBtn");
+      const activeRoleTag = document.getElementById("activeRoleTag");
+      const clientChips = document.getElementById("clientChips");
+      const filterRow = document.getElementById("filterRow");
+      const alertList = document.getElementById("alertList");
+      const selectedClientTitle = document.getElementById("selectedClientTitle");
+      const selectedPhaseBadge = document.getElementById("selectedPhaseBadge");
+      const statWeight = document.getElementById("statWeight");
+      const statSplit = document.getElementById("statSplit");
+      const statAdherence = document.getElementById("statAdherence");
+      const coachNoteView = document.getElementById("coachNoteView");
+      const coachNoteEditWrap = document.getElementById("coachNoteEditWrap");
+      const coachNoteInput = document.getElementById("coachNoteInput");
+      const saveCoachNoteBtn = document.getElementById("saveCoachNoteBtn");
+      const totalSetsBadge = document.getElementById("totalSetsBadge");
+      const muscleVolumeList = document.getElementById("muscleVolumeList");
+      const weightDeltaTag = document.getElementById("weightDeltaTag");
+      const chartMinMax = document.getElementById("chartMinMax");
+      const weightSvg = document.getElementById("weightSvg");
+
+      const workoutAthleteTag = document.getElementById("workoutAthleteTag");
+      const splitTabs = document.getElementById("splitTabs");
+      const exerciseList = document.getElementById("exerciseList");
+      const addExerciseCard = document.getElementById("addExerciseCard");
+      const newExName = document.getElementById("newExName");
+      const newExMuscle = document.getElementById("newExMuscle");
+      const newExTarget = document.getElementById("newExTarget");
+      const newExSets = document.getElementById("newExSets");
+      const addExerciseBtn = document.getElementById("addExerciseBtn");
+      const workoutStatusText = document.getElementById("workoutStatusText");
+
+      const timerDisplay = document.getElementById("timerDisplay");
+      const timerToggleBtn = document.getElementById("timerToggleBtn");
+      const timerResetBtn = document.getElementById("timerResetBtn");
+
+      const activeDayLabel = document.getElementById("activeDayLabel");
+      const trainDayBtn = document.getElementById("trainDayBtn");
+      const offDayBtn = document.getElementById("offDayBtn");
+      const targetKcalText = document.getElementById("targetKcalText");
+      const targetAthleteText = document.getElementById("targetAthleteText");
+      const targetProText = document.getElementById("targetProText");
+      const targetCarbText = document.getElementById("targetCarbText");
+      const targetFatText = document.getElementById("targetFatText");
+      const macroEditBlock = document.getElementById("macroEditBlock");
+      const editPro = document.getElementById("editPro");
+      const editCarb = document.getElementById("editCarb");
+      const editFat = document.getElementById("editFat");
+      const saveTargetBtn = document.getElementById("saveTargetBtn");
+      const targetStatusText = document.getElementById("targetStatusText");
+      const fromFoodSelect = document.getElementById("fromFoodSelect");
+      const fromGramsInput = document.getElementById("fromGramsInput");
+      const toFoodSelect = document.getElementById("toFoodSelect");
+      const swapBasisTag = document.getElementById("swapBasisTag");
+      const swapDetailText = document.getElementById("swapDetailText");
+      const swapTargetName = document.getElementById("swapTargetName");
+      const swapResultGrams = document.getElementById("swapResultGrams");
+      const stepsInput = document.getElementById("stepsInput");
+      const cardioInput = document.getElementById("cardioInput");
+      const waterText = document.getElementById("waterText");
+      const waterMinusBtn = document.getElementById("waterMinusBtn");
+      const waterPlusBtn = document.getElementById("waterPlusBtn");
+      const saveDailyBtn = document.getElementById("saveDailyBtn");
+      const dailyStatusText = document.getElementById("dailyStatusText");
+
+      const formAthleteTag = document.getElementById("formAthleteTag");
+      const ciWeight = document.getElementById("ciWeight");
+      const ciWaist = document.getElementById("ciWaist");
+      const ciArm = document.getElementById("ciArm");
+      const ciEnergy = document.getElementById("ciEnergy");
+      const ciNote = document.getElementById("ciNote");
+      const saveCheckinBtn = document.getElementById("saveCheckinBtn");
+      const checkinStatusText = document.getElementById("checkinStatusText");
+      const checkinCountTag = document.getElementById("checkinCountTag");
+      const checkinList = document.getElementById("checkinList");
+
+      const qrGrid = document.getElementById("qrGrid");
+      const qrCaption = document.getElementById("qrCaption");
+      const exportCodeBox = document.getElementById("exportCodeBox");
+      const copySyncBtn = document.getElementById("copySyncBtn");
+      const refreshSyncBtn = document.getElementById("refreshSyncBtn");
+      const syncExportStatus = document.getElementById("syncExportStatus");
+      const importCodeInput = document.getElementById("importCodeInput");
+      const importSyncBtn = document.getElementById("importSyncBtn");
+      const resetAllBtn = document.getElementById("resetAllBtn");
+      const syncImportStatus = document.getElementById("syncImportStatus");
+
+      // ---- DİNLENME SAYACI ----
+      let timerBase = 120;
+      let timerRemaining = 120;
+      let timerHandle = null;
+
+      function formatTimer(s) {
+        const m = Math.floor(s / 60);
+        const sec = s % 60;
+        return String(m).padStart(2, "0") + ":" + String(sec).padStart(2, "0");
+      }
+
+      function playBeep() {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          const ctx = new Ctx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = 880;
+          gain.gain.value = 0.14;
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.25);
+        } catch (e) {}
+        if (navigator.vibrate) navigator.vibrate([120, 80, 120]);
+      }
+
+      function updateTimerUI() {
+        timerDisplay.textContent = formatTimer(timerRemaining);
+        timerToggleBtn.textContent = timerHandle ? "Durdur" : "Başlat";
+      }
+
+      function stopTimer() {
+        if (timerHandle) {
+          clearInterval(timerHandle);
+          timerHandle = null;
+        }
+        updateTimerUI();
+      }
+
+      function startTimer() {
+        if (timerHandle) return;
+        if (timerRemaining <= 0) timerRemaining = timerBase;
+        timerHandle = setInterval(function () {
+          timerRemaining--;
+          if (timerRemaining <= 0) {
+            timerRemaining = 0;
+            stopTimer();
+            playBeep();
+          } else {
+            updateTimerUI();
+          }
+        }, 1000);
+        updateTimerUI();
+      }
+
+      document.querySelectorAll("[data-sec]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          timerBase = parseInt(btn.getAttribute("data-sec"), 10) || 120;
+          timerRemaining = timerBase;
+          stopTimer();
+          startTimer();
+        });
+      });
+
+      timerToggleBtn.addEventListener("click", function () {
+        if (timerHandle) stopTimer();
+        else startTimer();
+      });
+
+      timerResetBtn.addEventListener("click", function () {
+        timerRemaining = timerBase;
+        stopTimer();
+      });
+
+      // ---- PANEL RENDER ----
+      function renderPanel() {
+        const isCoach = state.role === "coach";
+        roleCoachBtn.classList.toggle("active", isCoach);
+        roleClientBtn.classList.toggle("active", !isCoach);
+        activeRoleTag.textContent = isCoach ? "Koç Modu" : "Öğrenci Modu";
+
+        filterRow.classList.toggle("hidden", !isCoach);
+        alertList.classList.toggle("hidden", !isCoach);
+
+        const names = Object.keys(state.clients);
+        const filtered = isCoach ? names.filter(function (n) {
+          if (state.activeFilter === "all") return true;
+          return (state.clients[n].tags || []).indexOf(state.activeFilter) !== -1;
+        }) : [state.selectedClient];
+
+        if (filtered.length && filtered.indexOf(state.selectedClient) === -1) {
+          state.selectedClient = filtered[0];
+        }
+
+        clientChips.innerHTML = (isCoach ? filtered : names).map(function (n) {
+          const active = n === state.selectedClient ? " active" : "";
+          return '<button type="button" class="chip' + active + '" data-client="' + esc(n) + '">' + esc(n) + '</button>';
+        }).join("");
+
+        clientChips.querySelectorAll("[data-client]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            state.selectedClient = b.getAttribute("data-client");
+            saveState();
+            renderAll();
+          });
+        });
+
+        filterRow.querySelectorAll(".filter-btn").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-filter") === state.activeFilter);
+        });
+
+        const alerts = names.filter(function (n) { return !!state.clients[n].alert; });
+        alertList.innerHTML = alerts.length ? alerts.map(function (n) {
+          return '<div class="alert-item"><span>⚠️ ' + esc(state.clients[n].alert) + '</span>' +
+            '<button type="button" class="btn-inspect" data-inspect="' + esc(n) + '">İncele</button></div>';
+        }).join("") : '<div class="sub-muted">Aktif kritik uyarı yok.</div>';
+
+        alertList.querySelectorAll("[data-inspect]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            state.selectedClient = b.getAttribute("data-inspect");
+            state.activeFilter = "all";
+            saveState();
+            renderAll();
+          });
+        });
+
+        const c = currentClient();
+        selectedClientTitle.textContent = state.selectedClient;
+        selectedPhaseBadge.textContent = c.phase;
+        statWeight.textContent = latestWeight(c);
+        statSplit.textContent = c.splitLabel;
+        statAdherence.textContent = "%" + c.adherence;
+
+        coachNoteView.innerHTML = "<strong>Koç Notu:</strong> " + esc(c.coachNote);
+        coachNoteEditWrap.classList.toggle("hidden", !isCoach);
+        coachNoteInput.value = c.coachNote;
+
+        // Kas grubu haftalık set hacmi
+        const vol = { "Göğüs": 0, "Sırt": 0, "Bacak": 0, "Omuz": 0, "Kol": 0 };
+        let totalSets = 0;
+        SPLIT_DAYS.forEach(function (day) {
+          (c.split[day] || []).forEach(function (ex) {
+            const cnt = (ex.sets || []).length;
+            vol[ex.muscle] = (vol[ex.muscle] || 0) + cnt;
+            totalSets += cnt;
+          });
+        });
+        totalSetsBadge.textContent = totalSets + " Set / Hafta";
+        const maxSets = Math.max(12, Math.max.apply(null, Object.values(vol)));
+        muscleVolumeList.innerHTML = Object.keys(vol).map(function (m) {
+          const v = vol[m];
+          const pct = Math.min(100, Math.round((v / maxSets) * 100));
+          const status = v >= 10 && v <= 20 ? "badge-ok" : "badge-warn";
+          return '<div class="muscle-bar">' +
+            '<span style="width:52px;font-weight:700;">' + esc(m) + '</span>' +
+            '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;"></div></div>' +
+            '<span class="' + status + '">' + v + ' set</span></div>';
+        }).join("");
+
+        renderWeightChart(c);
+      }
+
+      function renderWeightChart(c) {
+        const list = (c.checkins || []).slice(-8);
+        if (!list.length) {
+          weightDeltaTag.textContent = "-";
+          chartMinMax.textContent = "Veri yok";
+          weightSvg.innerHTML = "";
+          return;
+        }
+        const weights = list.map(function (x) { return Number(x.weight); });
+        const first = weights[0];
+        const last = weights[weights.length - 1];
+        const delta = last - first;
+        weightDeltaTag.textContent = (delta > 0 ? "+" : "") + delta.toFixed(1) + " kg";
+
+        const minW = Math.min.apply(null, weights) - 0.5;
+        const maxW = Math.max.apply(null, weights) + 0.5;
+        const span = Math.max(1, maxW - minW);
+        chartMinMax.textContent = Math.min.apply(null, weights).toFixed(1) + " – " + Math.max.apply(null, weights).toFixed(1) + " kg";
+
+        const padX = 24, padY = 18, w = 320, h = 110;
+        const pts = list.map(function (item, idx) {
+          const x = list.length === 1 ? w / 2 : padX + (idx * (w - padX * 2)) / (list.length - 1);
+          const y = h - padY - ((Number(item.weight) - minW) / span) * (h - padY * 2);
+          return { x: x, y: y, item: item };
+        });
+
+        const poly = pts.map(function (p) { return p.x.toFixed(1) + "," + p.y.toFixed(1); }).join(" ");
+        let svg = '<line x1="16" y1="92" x2="304" y2="92" stroke="#27272A" stroke-width="1"/>';
+        if (pts.length > 1) {
+          svg += '<polyline fill="none" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="' + poly + '"/>';
+        }
+        pts.forEach(function (p) {
+          svg += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="4" fill="#EF4444" stroke="#09090B" stroke-width="1.5"/>';
+          svg += '<text x="' + p.x.toFixed(1) + '" y="' + (p.y - 8).toFixed(1) + '" fill="#F4F4F5" font-size="9.5" text-anchor="middle" font-weight="700">' + Number(p.item.weight).toFixed(1) + '</text>';
+          svg += '<text x="' + p.x.toFixed(1) + '" y="105" fill="#A1A1AA" font-size="8.5" text-anchor="middle">' + esc(p.item.date) + '</text>';
+        });
+        weightSvg.innerHTML = svg;
+      }
+
+      // ---- İDMAN RENDER ----
+      function renderWorkout() {
+        const c = currentClient();
+        const isCoach = state.role === "coach";
+        workoutAthleteTag.textContent = state.selectedClient;
+        addExerciseCard.classList.toggle("hidden", !isCoach);
+
+        splitTabs.innerHTML = SPLIT_DAYS.map(function (day) {
+          return '<button type="button" class="split-btn' + (state.activeDay === day ? " active" : "") + '" data-day="' + day + '">' + day + '</button>';
+        }).join("");
+
+        splitTabs.querySelectorAll("[data-day]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            state.activeDay = b.getAttribute("data-day");
+            saveState();
+            renderWorkout();
+          });
+        });
+
+        const list = c.split[state.activeDay] || [];
+        if (!list.length) {
+          exerciseList.innerHTML = '<div class="card"><div class="sub-muted">Bu gün için henüz hareket eklenmemiş.</div></div>';
+          return;
+        }
+
+        exerciseList.innerHTML = list.map(function (ex, exIdx) {
+          const rows = (ex.sets || []).map(function (s, sIdx) {
+            return '<div class="set-row">' +
+              '<select data-ex="' + exIdx + '" data-set="' + sIdx + '" data-field="type">' +
+                '<option value="Warm"' + (s.type === "Warm" ? " selected" : "") + '>Warm</option>' +
+                '<option value="Top"' + (s.type === "Top" ? " selected" : "") + '>Top</option>' +
+                '<option value="Back"' + (s.type === "Back" ? " selected" : "") + '>Back</option>' +
+                '<option value="Drop"' + (s.type === "Drop" ? " selected" : "") + '>Drop</option>' +
+              '</select>' +
+              '<input type="number" step="0.5" min="0" value="' + esc(s.kg) + '" data-ex="' + exIdx + '" data-set="' + sIdx + '" data-field="kg" />' +
+              '<input type="number" step="1" min="0" value="' + esc(s.reps) + '" data-ex="' + exIdx + '" data-set="' + sIdx + '" data-field="reps" />' +
+              '<input type="number" step="1" min="0" max="5" value="' + esc(s.rir) + '" data-ex="' + exIdx + '" data-set="' + sIdx + '" data-field="rir" />' +
+              '<button type="button" class="done-btn' + (s.done ? " checked" : "") + '" data-toggle-done="' + exIdx + ':' + sIdx + '">✓</button>' +
+            '</div>';
+          }).join("");
+
+          const coachBtns = isCoach
+            ? '<button type="button" class="btn-sm" data-add-set="' + exIdx + '">+Set</button>' +
+              '<button type="button" class="btn-sm" data-del-ex="' + exIdx + '">Sil</button>'
+            : '<button type="button" class="btn-sm" data-add-set="' + exIdx + '">+Set</button>';
+
+          return '<div class="ex-card">' +
+            '<div class="ex-head">' +
+              '<div><div class="ex-name">' + esc(ex.name) + '</div>' +
+              '<div class="ex-meta">' + esc(ex.muscle) + ' • ' + esc(ex.target) + '</div></div>' +
+              '<div style="display:flex;gap:5px;">' + coachBtns + '</div>' +
+            '</div>' +
+            '<div class="set-head"><span>Tip</span><span>Ağırlık (kg)</span><span>Tekrar</span><span>RIR</span><span>Ok</span></div>' +
+            rows +
+          '</div>';
+        }).join("");
+
+        exerciseList.querySelectorAll("[data-field]").forEach(function (el) {
+          el.addEventListener("change", function () {
+            const exI = parseInt(el.getAttribute("data-ex"), 10);
+            const setI = parseInt(el.getAttribute("data-set"), 10);
+            const field = el.getAttribute("data-field");
+            const val = field === "type" ? el.value : (parseFloat(el.value) || 0);
+            c.split[state.activeDay][exI].sets[setI][field] = val;
+            saveState();
+          });
+        });
+
+        exerciseList.querySelectorAll("[data-toggle-done]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const parts = btn.getAttribute("data-toggle-done").split(":");
+            const s = c.split[state.activeDay][Number(parts[0])].sets[Number(parts[1])];
+            s.done = !s.done;
+            saveState();
+            renderWorkout();
+            if (s.done) {
+              timerRemaining = timerBase;
+              stopTimer();
+              startTimer();
+            }
+          });
+        });
+
+        exerciseList.querySelectorAll("[data-add-set]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const exI = Number(btn.getAttribute("data-add-set"));
+            const sets = c.split[state.activeDay][exI].sets;
+            const last = sets[sets.length - 1] || { type: "Back", kg: 40, reps: 10, rir: 1 };
+            sets.push({ type: "Back", kg: last.kg, reps: last.reps, rir: last.rir, done: false });
+            saveState();
+            renderAll();
+          });
+        });
+
+        exerciseList.querySelectorAll("[data-del-ex]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const exI = Number(btn.getAttribute("data-del-ex"));
+            c.split[state.activeDay].splice(exI, 1);
+            saveState();
+            renderAll();
+          });
+        });
+      }
+
+      // ---- BESLENME & MAKRO RENDER ----
+      function populateFoodSelects() {
+        const keys = Object.keys(FOODS);
+        fromFoodSelect.innerHTML = keys.map(function (k) {
+          return '<option value="' + k + '">' + esc(FOODS[k].label) + '</option>';
+        }).join("");
+        fromFoodSelect.value = "rice_cooked";
+        rebuildCompatibleTargetFoods();
+      }
+
+      function rebuildCompatibleTargetFoods() {
+        const srcKey = fromFoodSelect.value;
+        const srcFood = FOODS[srcKey];
+        const compatible = Object.keys(FOODS).filter(function (k) {
+          return k !== srcKey && FOODS[k].mode === srcFood.mode;
+        });
+        toFoodSelect.innerHTML = compatible.map(function (k) {
+          return '<option value="' + k + '">' + esc(FOODS[k].label) + '</option>';
+        }).join("");
+        calculateSwap();
+      }
+
+      function calculateSwap() {
+        const src = FOODS[fromFoodSelect.value];
+        const dst = FOODS[toFoodSelect.value];
+        const grams = Math.max(0, parseFloat(fromGramsInput.value) || 0);
+        if (!src || !dst) return;
+
+        const isCarb = src.mode === "carb";
+        swapBasisTag.textContent = isCarb ? "Karb Bazlı" : "Protein Bazlı";
+        const macroAmount = (grams * src.per100) / 100;
+        const targetGrams = dst.per100 > 0 ? Math.round((macroAmount / dst.per100) * 100) : 0;
+
+        swapDetailText.textContent =
+          grams + "g " + src.label + " → " + macroAmount.toFixed(1) + "g " + (isCarb ? "Karb" : "Protein");
+        swapTargetName.textContent = dst.label;
+        swapResultGrams.textContent = targetGrams + " g";
+      }
+
+      function renderMacro() {
+        const c = currentClient();
+        const isOff = c.dayType === "off";
+        const macro = isOff ? c.off : c.train;
+
+        targetAthleteText.textContent = state.selectedClient;
+        activeDayLabel.textContent = isOff ? "Off-Day" : "İdman Günü";
+        activeDayLabel.style.color = isOff ? "#67E8F9" : "#6EE7B7";
+        trainDayBtn.classList.toggle("active-train", !isOff);
+        offDayBtn.classList.toggle("active-off", isOff);
+
+        targetKcalText.textContent = calcKcal(macro) + " kcal";
+        targetProText.textContent = macro.pro + "g";
+        targetCarbText.textContent = macro.carb + "g";
+        targetFatText.textContent = macro.fat + "g";
+
+        editPro.value = macro.pro;
+        editCarb.value = macro.carb;
+        editFat.value = macro.fat;
+        macroEditBlock.classList.toggle("hidden", state.role !== "coach");
+
+        stepsInput.value = c.daily.steps || "";
+        cardioInput.value = c.daily.cardio || "";
+        const cups = Math.max(0, Number(c.daily.waterCups) || 0);
+        waterText.textContent = cups + " bardak (" + (cups * 0.25).toFixed(2) + " L)";
+      }
+
+      // ---- FORM & CHECK-IN RENDER ----
+      function renderForm() {
+        const c = currentClient();
+        formAthleteTag.textContent = state.selectedClient;
+        const list = (c.checkins || []).slice().reverse();
+        checkinCountTag.textContent = list.length + " kayıt";
+
+        checkinList.innerHTML = list.length ? list.map(function (item, revIdx) {
+          const origIdx = c.checkins.length - 1 - revIdx;
+          return '<div class="checkin-item">' +
+            '<div>' +
+              '<div><strong>' + esc(item.date) + '</strong> • ' + Number(item.weight).toFixed(1) + ' kg • Bel ' + esc(item.waist) + ' cm • Kol ' + esc(item.arm) + ' cm</div>' +
+              '<div class="sub-muted">Enerji: ' + esc(item.energy) + '/10' + (item.note ? ' • ' + esc(item.note) : '') + '</div>' +
+            '</div>' +
+            '<button type="button" class="btn-sm" data-del-ci="' + origIdx + '">Sil</button>' +
+          '</div>';
+        }).join("") : '<div class="sub-muted">Henüz check-in kaydı yok.</div>';
+
+        checkinList.querySelectorAll("[data-del-ci]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const idx = Number(btn.getAttribute("data-del-ci"));
+            c.checkins.splice(idx, 1);
+            saveState();
+            renderAll();
+          });
+        });
+      }
+
+      // ---- SYNC & QR RENDER (UTF-8 GÜVENLİ) ----
+      function encodeUTF8Base64(obj) {
+        const json = JSON.stringify(obj);
+        const bytes = new TextEncoder().encode(json);
+        let bin = "";
+        bytes.forEach(function (b) { bin += String.fromCharCode(b); });
+        return "HANBAY15:" + btoa(bin);
+      }
+
+      function decodeUTF8Base64(code) {
+        const clean = code.trim().replace(/^HANBAY15:/, "");
+        const bin = atob(clean);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const json = new TextDecoder().decode(bytes);
+        return JSON.parse(json);
+      }
+
+      function renderQrMatrix(seedStr) {
+        let hash = 2166136261;
+        for (let i = 0; i < seedStr.length; i++) {
+          hash ^= seedStr.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+        let html = "";
+        for (let r = 0; r < 15; r++) {
+          for (let c = 0; c < 15; c++) {
+            const isCorner = (r < 4 && c < 4) || (r < 4 && c > 10) || (r > 10 && c < 4);
+            let dark = false;
+            if (isCorner) {
+              const lr = r > 10 ? r - 11 : r;
+              const lc = c > 10 ? c - 11 : c;
+              dark = lr === 0 || lr === 3 || lc === 0 || lc === 3 || (lr >= 1 && lr <= 2 && lc >= 1 && lc <= 2);
+            } else {
+              hash = Math.imul(hash ^ (r * 31 + c * 17), 16777619);
+              dark = (hash & 1) === 1;
+            }
+            html += '<div class="qr-cell" style="background:' + (dark ? "#111" : "#fff") + ';"></div>';
+          }
+        }
+        qrGrid.innerHTML = html;
+      }
+
+      function renderSync() {
+        const code = encodeUTF8Base64(state);
+        exportCodeBox.textContent = code;
+        qrCaption.textContent = "HANBAY v1.5 • " + state.selectedClient + " (" + Object.keys(state.clients).length + " profil)";
+        renderQrMatrix(code.slice(0, 180));
+      }
+
+      // ---- SEKME GEÇİŞLERİ VE EVENTLER ----
+      function switchTab(tab) {
+        state.activeTab = tab;
+        saveState();
+        ["panel", "workout", "macro", "form", "sync"].forEach(function (t) {
+          document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+        });
+        document.querySelectorAll(".nav-item").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-tab") === tab);
+        });
+        if (tab === "sync") renderSync();
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+
+      function renderAll() {
+        renderPanel();
+        renderWorkout();
+        renderMacro();
+        renderForm();
+        if (state.activeTab === "sync") renderSync();
+        switchTab(state.activeTab);
+      }
+
+      document.querySelectorAll(".nav-item").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          switchTab(btn.getAttribute("data-tab"));
+        });
+      });
+
+      roleCoachBtn.addEventListener("click", function () {
+        state.role = "coach";
+        saveState();
+        renderAll();
+      });
+
+      roleClientBtn.addEventListener("click", function () {
+        state.role = "client";
+        saveState();
+        renderAll();
+      });
+
+      filterRow.querySelectorAll(".filter-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.activeFilter = btn.getAttribute("data-filter");
+          saveState();
+          renderPanel();
+        });
+      });
+
+      saveCoachNoteBtn.addEventListener("click", function () {
+        currentClient().coachNote = coachNoteInput.value.trim() || "Not girilmedi.";
+        saveState();
+        renderPanel();
+      });
+
+      addExerciseBtn.addEventListener("click", function () {
+        const name = newExName.value.trim();
+        if (!name) {
+          workoutStatusText.textContent = "Önce hareket adı gir.";
+          return;
+        }
+        const setsCount = Math.max(1, Math.min(8, parseInt(newExSets.value, 10) || 3));
+        const c = currentClient();
+        c.split[state.activeDay] = c.split[state.activeDay] || [];
+        c.split[state.activeDay].push({
+          name: name,
+          muscle: newExMuscle.value,
+          target: newExTarget.value.trim() || "8-10 tekrar • RIR 1",
+          sets: makeSets(setsCount, 40, 10, 1)
+        });
+        newExName.value = "";
+        workoutStatusText.textContent = "Hareket eklendi ve hacim güncellendi.";
+        saveState();
+        renderAll();
+      });
+
+      trainDayBtn.addEventListener("click", function () {
+        currentClient().dayType = "train";
+        saveState();
+        renderMacro();
+      });
+
+      offDayBtn.addEventListener("click", function () {
+        currentClient().dayType = "off";
+        saveState();
+        renderMacro();
+      });
+
+      saveTargetBtn.addEventListener("click", function () {
+        const c = currentClient();
+        const m = c.dayType === "off" ? c.off : c.train;
+        m.pro = Math.max(0, parseInt(editPro.value, 10) || 0);
+        m.carb = Math.max(0, parseInt(editCarb.value, 10) || 0);
+        m.fat = Math.max(0, parseInt(editFat.value, 10) || 0);
+        saveState();
+        renderMacro();
+        targetStatusText.textContent = "Makro hedefi kaydedildi.";
+      });
+
+      fromFoodSelect.addEventListener("change", rebuildCompatibleTargetFoods);
+      fromGramsInput.addEventListener("input", calculateSwap);
+      toFoodSelect.addEventListener("change", calculateSwap);
+
+      waterPlusBtn.addEventListener("click", function () {
+        const c = currentClient();
+        c.daily.waterCups = (Number(c.daily.waterCups) || 0) + 1;
+        saveState();
+        renderMacro();
+      });
+
+      waterMinusBtn.addEventListener("click", function () {
+        const c = currentClient();
+        c.daily.waterCups = Math.max(0, (Number(c.daily.waterCups) || 0) - 1);
+        saveState();
+        renderMacro();
+      });
+
+      saveDailyBtn.addEventListener("click", function () {
+        const c = currentClient();
+        c.daily.steps = Math.max(0, parseInt(stepsInput.value, 10) || 0);
+        c.daily.cardio = Math.max(0, parseInt(cardioInput.value, 10) || 0);
+        saveState();
+        dailyStatusText.textContent = "Günlük NEAT, kardiyo ve su kaydedildi.";
+      });
+
+      saveCheckinBtn.addEventListener("click", function () {
+        const w = parseFloat(ciWeight.value);
+        if (!w || w < 30) {
+          checkinStatusText.textContent = "Geçerli bir kilo değeri gir.";
+          return;
+        }
+        const c = currentClient();
+        c.checkins = c.checkins || [];
+        c.checkins.push({
+          date: todayShort(),
+          weight: w,
+          waist: parseFloat(ciWaist.value) || "-",
+          arm: parseFloat(ciArm.value) || "-",
+          energy: Math.max(1, Math.min(10, parseInt(ciEnergy.value, 10) || 8)),
+          note: ciNote.value.trim()
+        });
+        ciWeight.value = "";
+        ciWaist.value = "";
+        ciArm.value = "";
+        ciNote.value = "";
+        checkinStatusText.textContent = "Check-in kaydedildi ve grafik güncellendi.";
+        saveState();
+        renderAll();
+      });
+
+      copySyncBtn.addEventListener("click", function () {
+        const code = exportCodeBox.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(function () {
+            syncExportStatus.textContent = "Yedek kodu panoya kopyalandı.";
+          }).catch(function () {
+            syncExportStatus.textContent = "Kod kutusundan manuel kopyalayabilirsin.";
+          });
+        } else {
+          syncExportStatus.textContent = "Kod kutusundan manuel kopyalayabilirsin.";
+        }
+      });
+
+      refreshSyncBtn.addEventListener("click", function () {
+        renderSync();
+        syncExportStatus.textContent = "Kod güncellendi.";
+      });
+
+      importSyncBtn.addEventListener("click", function () {
+        try {
+          const imported = decodeUTF8Base64(importCodeInput.value);
+          if (!imported || !imported.clients) throw new Error("invalid");
+          state = imported;
+          saveState();
+          importCodeInput.value = "";
+          syncImportStatus.textContent = "Veriler başarıyla içe aktarıldı.";
+          renderAll();
+        } catch (e) {
+          syncImportStatus.textContent = "Kod geçersiz veya eksik yapıştırıldı.";
+        }
+      });
+
+      resetAllBtn.addEventListener("click", function () {
+        state = defaultState();
+        saveState();
+        syncImportStatus.textContent = "Tüm veriler varsayılan v1.5 haline döndürüldü.";
+        renderAll();
+      });
+
+      populateFoodSelects();
+      updateTimerUI();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
